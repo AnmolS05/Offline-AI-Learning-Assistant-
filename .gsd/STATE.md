@@ -1,16 +1,13 @@
 # STATE.md
 
 ## Current Position
-- **Phase**: 4 (completed)
-- **Milestone**: v1.0 COMPLETE
-- **Status**: Verified
+- **Milestone**: v1.0 (COMPLETE & ARCHIVED)
+- **Archive**: `.gsd/milestones/v1.0/`
+- **Summary**: `.gsd/milestones/v1.0-SUMMARY.md`
+- **Status**: Ready for next milestone
 
 ## Last Session Summary
-All 4 phases of Milestone v1.0 executed and verified:
-- Phase 1: Native `llama2.c` FP32/INT8 builds (`run.exe`, `runomp.exe`, `runq.exe`), 15M/42M benchmarks (`359.77` / `220.10 tok/s`).
-- Phase 2: 15.5 KB Class 6–8 Science corpus, real Llama 2 vs custom 1024 BPE tokenizer, 935K-param Llama-2 model (`1.007 MB` INT8), retrieval (`93.27%`) vs model alone (`8.33%`).
-- Phase 3: OS battery sensing, disconnect cleanup, Normal vs Battery benchmark (`140` vs `240 min` est.), 1/10/30-tablet TTFT (`5.12 ms` cached), `70.0%` cache hit rate.
-- Phase 4: Offline Teacher Dashboard with per-student progress & battery telemetry, 11/11 tests passing, complete `README.md` & `LEARNING.md`.
+Milestone v1.0 completed and tagged. All 4 phases, 8 plans, and 11 requirements verified (11/11 automated tests passing).
 
 ## Next Steps
-1. Portfolio review or `/complete-milestone`
+1. `/new-milestone` — Start next milestone (e.g., physical Wi-Fi hotspot pilot, expanded NCERT corpus, or voice I/O)
