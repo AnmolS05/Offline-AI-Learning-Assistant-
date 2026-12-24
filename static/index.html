@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline Science Tutor — Class 6–8</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; background: #f8fafc; color: #0f172a; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    h1 { font-size: 1.35rem; margin: 0; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    label { font-size: 0.85rem; color: #475569; display: block; margin-bottom: 4px; }
+    input, textarea, button { font-size: 1rem; border-radius: 8px; border: 1px solid #cbd5e1; padding: 10px; box-sizing: border-box; }
+    input, textarea { width: 100%; margin-bottom: 12px; }
+    button { background: #0f766e; color: #fff; border: none; cursor: pointer; padding: 10px 18px; }
+    button:hover { background: #115e59; }
+    .meta { font-size: 0.85rem; color: #475569; margin-bottom: 8px; }
+    .answer { white-space: pre-wrap; line-height: 1.6; min-height: 48px; }
+    a { color: #0f766e; text-decoration: none; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Offline Science Tutor (Class 6–8)</h1>
+    <a href="/teacher">Teacher Dashboard &rarr;</a>
+  </header>
+  <div class="card">
+    <label for="student">Student ID</label>
+    <input id="student" value="student-1" placeholder="e.g. ananya-6a">
+    <label for="question">Ask a Science Question</label>
+    <textarea id="question" rows="2" placeholder="e.g. What is photosynthesis?"></textarea>
+    <button onclick="askTutor()">Ask Tutor</button>
+  </div>
+  <div class="card">
+    <div id="meta" class="meta">Waiting for question...</div>
+    <div id="answer" class="answer"></div>
+  </div>
+  <script>
+    function askTutor() {
+      const student = encodeURIComponent(document.getElementById('student').value.trim() || 'student-1');
+      const q = document.getElementById('question').value.trim();
+      if (!q) return;
+      const meta = document.getElementById('meta');
+      const ans = document.getElementById('answer');
+      meta.textContent = 'Queued...';
+      ans.textContent = '';
+      const es = new EventSource(`/api/ask?student=${student}&q=${encodeURIComponent(q)}`);
+      es.addEventListener('meta', (e) => {
+        const d = JSON.parse(e.data);
+        meta.textContent = `${d.cache_hit ? 'Cache Hit' : 'Generated'} | ${d.citation} | Engine: ${d.engine_mode}`;
+      });
+      es.addEventListener('token', (e) => {
+        ans.textContent += JSON.parse(e.data).text;
+      });
+      es.addEventListener('done', (e) => {
+        const d = JSON.parse(e.data);
+        meta.textContent += ` | ${d.latency_ms} ms`;
+        es.close();
+      });
+      es.addEventListener('error', () => {
+        meta.textContent = 'Stream ended or server busy.';
+        es.close();
+      });
+    }
+  </script>
+</body>
+</html>

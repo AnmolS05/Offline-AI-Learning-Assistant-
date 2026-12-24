@@ -1,0 +1,122 @@
+[
+  {
+    "id": "c6_ch1_p1",
+    "grade": 6,
+    "chapter": "Components of Food",
+    "page": 1,
+    "topic": "Nutrients",
+    "text": "Food contains essential chemical substances called nutrients. The major nutrients are carbohydrates, proteins, fats, vitamins, and minerals. Carbohydrates and fats provide energy to the body. Proteins are needed for growth and repair of body tissues. Vitamins protect the body against diseases and keep eyes, bones, teeth, and gums healthy."
+  },
+  {
+    "id": "c6_ch2_p4",
+    "grade": 6,
+    "chapter": "Sorting Materials into Groups",
+    "page": 4,
+    "topic": "Properties of Materials",
+    "text": "Materials can be grouped based on appearance, hardness, solubility, floating or sinking, and transparency. Metals usually have lustre and are hard. Substances that dissolve completely in water like salt and sugar are called soluble, while sand and oil are insoluble. Transparent materials like glass allow light to pass through clearly."
+  },
+  {
+    "id": "c6_ch3_p9",
+    "grade": 6,
+    "chapter": "Separation of Substances",
+    "page": 9,
+    "topic": "Separation Methods",
+    "text": "Mixtures are separated using handpicking, threshing, winnowing, sieving, sedimentation, decantation, filtration, and evaporation. Winnowing separates heavier grain seeds from lighter husk using wind. Filtration removes insoluble solids from a liquid using a filter. Evaporation converts water into vapour to recover dissolved salts."
+  },
+  {
+    "id": "c6_ch4_p15",
+    "grade": 6,
+    "chapter": "Getting to Know Plants",
+    "page": 15,
+    "topic": "Photosynthesis and Parts of a Plant",
+    "text": "Plants have roots, stems, leaves, flowers, and fruits. Roots absorb water and minerals from the soil and anchor the plant. Leaves prepare food by photosynthesis using sunlight, carbon dioxide, water, and the green pigment chlorophyll, releasing oxygen. Plants lose excess water vapour through tiny leaf pores called stomata in a process called transpiration."
+  },
+  {
+    "id": "c6_ch5_p22",
+    "grade": 6,
+    "chapter": "Electricity and Circuits",
+    "page": 22,
+    "topic": "Electric Circuits",
+    "text": "An electric cell has a positive terminal and a negative terminal and produces electricity from stored chemicals. A closed electric circuit allows current to flow from the positive terminal to the negative terminal through a bulb. Conductors like copper allow current to pass through them, whereas insulators like rubber and plastic do not."
+  },
+  {
+    "id": "c7_ch1_p2",
+    "grade": 7,
+    "chapter": "Nutrition in Plants",
+    "page": 2,
+    "topic": "Autotrophs and Heterotrophs",
+    "text": "Organisms that make food themselves from simple substances are called autotrophs, such as green plants. Animals and humans depend on plants for food and are called heterotrophs. During photosynthesis, solar energy is captured by chlorophyll and stored as chemical energy in carbohydrates. Carbon dioxide enters leaves through stomata surrounded by guard cells."
+  },
+  {
+    "id": "c7_ch2_p10",
+    "grade": 7,
+    "chapter": "Heat",
+    "page": 10,
+    "topic": "Heat Transfer",
+    "text": "Temperature measures how hot or cold an object is using a thermometer. Heat always flows from a hotter object to a colder object. Conduction transfers heat in solids without moving particles. Convection transfers heat in liquids and gases by fluid movement. Radiation transfers heat without any medium, such as sunlight reaching Earth."
+  },
+  {
+    "id": "c7_ch3_p17",
+    "grade": 7,
+    "chapter": "Acids, Bases and Salts",
+    "page": 17,
+    "topic": "Indicators and Neutralisation",
+    "text": "Acids taste sour and turn blue litmus paper red. Bases taste bitter, feel soapy, and turn red litmus paper blue. Indicators such as litmus, turmeric, and China rose petals test whether a substance is acidic or basic. When an acid reacts with a base, they neutralise each other to form salt, water, and heat."
+  },
+  {
+    "id": "c7_ch4_p24",
+    "grade": 7,
+    "chapter": "Respiration in Organisms",
+    "page": 24,
+    "topic": "Aerobic and Anaerobic Respiration",
+    "text": "Cells break down glucose to release energy in a process called cellular respiration. Aerobic respiration uses oxygen to break glucose into carbon dioxide, water, and energy. Anaerobic respiration occurs without oxygen, producing alcohol in yeast and lactic acid in human muscles during heavy exercise. Breathing involves inhalation and exhalation."
+  },
+  {
+    "id": "c7_ch5_p31",
+    "grade": 7,
+    "chapter": "Motion and Time",
+    "page": 31,
+    "topic": "Speed and Pendulum",
+    "text": "Speed is the total distance covered divided by the total time taken. Uniform motion occurs when an object moves in a straight line at constant speed. A simple pendulum exhibits periodic oscillatory motion, and the time taken to complete one oscillation is its time period. The SI unit of speed is metres per second."
+  },
+  {
+    "id": "c8_ch1_p3",
+    "grade": 8,
+    "chapter": "Crop Production and Management",
+    "page": 3,
+    "topic": "Agricultural Practices",
+    "text": "Basic agricultural practices include soil preparation, sowing, adding manure and fertilisers, irrigation, protecting from weeds, harvesting, and storage. Kharif crops like paddy and maize are sown in the rainy season, while Rabi crops like wheat and gram are grown in winter. Drip irrigation delivers water drop by drop to roots to conserve water."
+  },
+  {
+    "id": "c8_ch2_p11",
+    "grade": 8,
+    "chapter": "Microorganisms",
+    "page": 11,
+    "topic": "Useful and Harmful Microbes",
+    "text": "Microorganisms include bacteria, fungi, protozoa, algae, and viruses. Lactobacillus converts milk into curd, and yeast helps in baking and fermentation. Antibiotics kill or stop the growth of disease-causing bacteria. Vaccines stimulate the body to produce antibodies for long-term immunity against infectious diseases."
+  },
+  {
+    "id": "c8_ch3_p19",
+    "grade": 8,
+    "chapter": "Force and Pressure",
+    "page": 19,
+    "topic": "Force and Atmospheric Pressure",
+    "text": "A force is a push or pull that can change the speed, direction, or shape of an object. Contact forces include muscular force and friction; non-contact forces include gravitational, magnetic, and electrostatic forces. Pressure is force acting per unit area. Smaller area produces greater pressure for the same force."
+  },
+  {
+    "id": "c8_ch4_p27",
+    "grade": 8,
+    "chapter": "Light",
+    "page": 27,
+    "topic": "Reflection of Light",
+    "text": "The laws of reflection state that the angle of incidence equals the angle of reflection, and the incident ray, normal, and reflected ray all lie in the same plane. Smooth surfaces produce regular reflection, while rough surfaces produce diffused reflection. Splitting of white light into seven colours is called dispersion."
+  },
+  {
+    "id": "c8_ch5_p35",
+    "grade": 8,
+    "chapter": "Sound",
+    "page": 35,
+    "topic": "Vibrations and Pitch",
+    "text": "Sound is produced by vibrating objects and needs a medium such as solid, liquid, or gas to travel; it cannot travel through a vacuum. Frequency is the number of oscillations per second, measured in hertz. Higher frequency produces a higher pitch, while larger amplitude produces a louder sound measured in decibels."
+  }
+]

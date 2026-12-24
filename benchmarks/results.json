@@ -1,0 +1,44 @@
+{
+  "note": "Simulated/Python-host benchmarks. C binary link pending complete MinGW-W64 libmsvcrt.",
+  "tokenizer": {
+    "mode": "sentencepiece-bpe-256",
+    "num_questions": 50,
+    "baseline_avg_tokens_per_question": 9.8,
+    "domain_avg_tokens_per_question": 19.22,
+    "token_reduction_pct": -96.12
+  },
+  "retrieval": {
+    "num_questions": 50,
+    "exact_chapter_top1_pct": 96.0,
+    "avg_keyword_recall_pct": 97.0
+  },
+  "battery_estimates": {
+    "mode": "normal",
+    "omp_num_threads": 6,
+    "max_tokens": 192,
+    "estimated_watts": 18.0,
+    "estimated_battery_minutes_normal": 140.0,
+    "estimated_battery_minutes_battery": 240.0,
+    "battery_wh": 42.0
+  },
+  "concurrency_ttft": {
+    "1_tablets": {
+      "uncached_avg_ttft_ms": 212.84,
+      "uncached_max_ttft_ms": 212.84,
+      "cached_avg_ttft_ms": 17.9,
+      "cached_max_ttft_ms": 17.9
+    },
+    "10_tablets": {
+      "uncached_avg_ttft_ms": 74.08,
+      "uncached_max_ttft_ms": 504.06,
+      "cached_avg_ttft_ms": 128.27,
+      "cached_max_ttft_ms": 521.04
+    },
+    "30_tablets": {
+      "uncached_avg_ttft_ms": 186.61,
+      "uncached_max_ttft_ms": 550.58,
+      "cached_avg_ttft_ms": 179.23,
+      "cached_max_ttft_ms": 530.95
+    }
+  }
+}

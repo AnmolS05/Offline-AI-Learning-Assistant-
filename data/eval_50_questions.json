@@ -1,0 +1,542 @@
+[
+  {
+    "id": 1,
+    "grade": 6,
+    "chapter": "Components of Food",
+    "question": "What are the major nutrients in food?",
+    "keywords": [
+      "carbohydrates",
+      "proteins",
+      "fats",
+      "vitamins",
+      "minerals"
+    ]
+  },
+  {
+    "id": 2,
+    "grade": 6,
+    "chapter": "Components of Food",
+    "question": "Which nutrients provide energy to the body?",
+    "keywords": [
+      "carbohydrates",
+      "fats",
+      "energy"
+    ]
+  },
+  {
+    "id": 3,
+    "grade": 6,
+    "chapter": "Components of Food",
+    "question": "Why does the body need proteins?",
+    "keywords": [
+      "growth",
+      "repair",
+      "tissues"
+    ]
+  },
+  {
+    "id": 4,
+    "grade": 6,
+    "chapter": "Components of Food",
+    "question": "How do vitamins help our body?",
+    "keywords": [
+      "diseases",
+      "eyes",
+      "bones"
+    ]
+  },
+  {
+    "id": 5,
+    "grade": 6,
+    "chapter": "Sorting Materials into Groups",
+    "question": "What are soluble substances?",
+    "keywords": [
+      "dissolve",
+      "water",
+      "salt",
+      "sugar"
+    ]
+  },
+  {
+    "id": 6,
+    "grade": 6,
+    "chapter": "Sorting Materials into Groups",
+    "question": "Give two examples of insoluble materials.",
+    "keywords": [
+      "sand",
+      "oil"
+    ]
+  },
+  {
+    "id": 7,
+    "grade": 6,
+    "chapter": "Sorting Materials into Groups",
+    "question": "What is a transparent material?",
+    "keywords": [
+      "light",
+      "pass",
+      "glass"
+    ]
+  },
+  {
+    "id": 8,
+    "grade": 6,
+    "chapter": "Sorting Materials into Groups",
+    "question": "Which property describes the shine of metals?",
+    "keywords": [
+      "lustre",
+      "metals"
+    ]
+  },
+  {
+    "id": 9,
+    "grade": 6,
+    "chapter": "Separation of Substances",
+    "question": "How does winnowing separate a mixture?",
+    "keywords": [
+      "heavier",
+      "lighter",
+      "husk",
+      "wind"
+    ]
+  },
+  {
+    "id": 10,
+    "grade": 6,
+    "chapter": "Separation of Substances",
+    "question": "What is filtration used for?",
+    "keywords": [
+      "insoluble",
+      "solids",
+      "liquid",
+      "filter"
+    ]
+  },
+  {
+    "id": 11,
+    "grade": 6,
+    "chapter": "Separation of Substances",
+    "question": "How can dissolved salt be recovered from water?",
+    "keywords": [
+      "evaporation",
+      "vapour",
+      "salt"
+    ]
+  },
+  {
+    "id": 12,
+    "grade": 6,
+    "chapter": "Getting to Know Plants",
+    "question": "What are the main functions of roots?",
+    "keywords": [
+      "absorb",
+      "water",
+      "minerals",
+      "anchor"
+    ]
+  },
+  {
+    "id": 13,
+    "grade": 6,
+    "chapter": "Getting to Know Plants",
+    "question": "What is photosynthesis?",
+    "keywords": [
+      "leaves",
+      "sunlight",
+      "carbon dioxide",
+      "chlorophyll",
+      "oxygen"
+    ]
+  },
+  {
+    "id": 14,
+    "grade": 6,
+    "chapter": "Getting to Know Plants",
+    "question": "What is transpiration in plants?",
+    "keywords": [
+      "water vapour",
+      "stomata",
+      "leaves"
+    ]
+  },
+  {
+    "id": 15,
+    "grade": 6,
+    "chapter": "Getting to Know Plants",
+    "question": "Which pigment makes leaves green?",
+    "keywords": [
+      "chlorophyll"
+    ]
+  },
+  {
+    "id": 16,
+    "grade": 6,
+    "chapter": "Electricity and Circuits",
+    "question": "How many terminals does an electric cell have?",
+    "keywords": [
+      "positive",
+      "negative",
+      "terminal"
+    ]
+  },
+  {
+    "id": 17,
+    "grade": 6,
+    "chapter": "Electricity and Circuits",
+    "question": "What is the difference between a conductor and an insulator?",
+    "keywords": [
+      "current",
+      "copper",
+      "rubber",
+      "plastic"
+    ]
+  },
+  {
+    "id": 18,
+    "grade": 6,
+    "chapter": "Electricity and Circuits",
+    "question": "In which direction does current flow in a closed circuit?",
+    "keywords": [
+      "positive",
+      "negative",
+      "closed"
+    ]
+  },
+  {
+    "id": 19,
+    "grade": 7,
+    "chapter": "Nutrition in Plants",
+    "question": "What are autotrophs?",
+    "keywords": [
+      "make food",
+      "green plants"
+    ]
+  },
+  {
+    "id": 20,
+    "grade": 7,
+    "chapter": "Nutrition in Plants",
+    "question": "What are heterotrophs?",
+    "keywords": [
+      "depend",
+      "plants",
+      "animals"
+    ]
+  },
+  {
+    "id": 21,
+    "grade": 7,
+    "chapter": "Nutrition in Plants",
+    "question": "How does carbon dioxide enter plant leaves?",
+    "keywords": [
+      "stomata",
+      "guard cells"
+    ]
+  },
+  {
+    "id": 22,
+    "grade": 7,
+    "chapter": "Heat",
+    "question": "What instrument measures temperature?",
+    "keywords": [
+      "thermometer"
+    ]
+  },
+  {
+    "id": 23,
+    "grade": 7,
+    "chapter": "Heat",
+    "question": "In which direction does heat flow?",
+    "keywords": [
+      "hotter",
+      "colder"
+    ]
+  },
+  {
+    "id": 24,
+    "grade": 7,
+    "chapter": "Heat",
+    "question": "How is conduction different from convection?",
+    "keywords": [
+      "solids",
+      "liquids",
+      "gases"
+    ]
+  },
+  {
+    "id": 25,
+    "grade": 7,
+    "chapter": "Heat",
+    "question": "Which mode of heat transfer needs no medium?",
+    "keywords": [
+      "radiation",
+      "sunlight"
+    ]
+  },
+  {
+    "id": 26,
+    "grade": 7,
+    "chapter": "Acids, Bases and Salts",
+    "question": "How do acids affect blue litmus paper?",
+    "keywords": [
+      "sour",
+      "red",
+      "litmus"
+    ]
+  },
+  {
+    "id": 27,
+    "grade": 7,
+    "chapter": "Acids, Bases and Salts",
+    "question": "How do bases taste and affect red litmus?",
+    "keywords": [
+      "bitter",
+      "soapy",
+      "blue"
+    ]
+  },
+  {
+    "id": 28,
+    "grade": 7,
+    "chapter": "Acids, Bases and Salts",
+    "question": "What happens during neutralisation?",
+    "keywords": [
+      "acid",
+      "base",
+      "salt",
+      "water",
+      "heat"
+    ]
+  },
+  {
+    "id": 29,
+    "grade": 7,
+    "chapter": "Acids, Bases and Salts",
+    "question": "Name three natural indicators.",
+    "keywords": [
+      "litmus",
+      "turmeric",
+      "china rose"
+    ]
+  },
+  {
+    "id": 30,
+    "grade": 7,
+    "chapter": "Respiration in Organisms",
+    "question": "What is cellular respiration?",
+    "keywords": [
+      "glucose",
+      "energy"
+    ]
+  },
+  {
+    "id": 31,
+    "grade": 7,
+    "chapter": "Respiration in Organisms",
+    "question": "What is aerobic respiration?",
+    "keywords": [
+      "oxygen",
+      "carbon dioxide",
+      "water"
+    ]
+  },
+  {
+    "id": 32,
+    "grade": 7,
+    "chapter": "Respiration in Organisms",
+    "question": "What is produced during anaerobic respiration in muscles?",
+    "keywords": [
+      "lactic acid",
+      "without oxygen"
+    ]
+  },
+  {
+    "id": 33,
+    "grade": 7,
+    "chapter": "Motion and Time",
+    "question": "What is the formula for speed?",
+    "keywords": [
+      "distance",
+      "time"
+    ]
+  },
+  {
+    "id": 34,
+    "grade": 7,
+    "chapter": "Motion and Time",
+    "question": "What is the SI unit of speed?",
+    "keywords": [
+      "metres per second"
+    ]
+  },
+  {
+    "id": 35,
+    "grade": 7,
+    "chapter": "Motion and Time",
+    "question": "What is the time period of a simple pendulum?",
+    "keywords": [
+      "oscillation",
+      "time"
+    ]
+  },
+  {
+    "id": 36,
+    "grade": 8,
+    "chapter": "Crop Production and Management",
+    "question": "When are Kharif crops sown?",
+    "keywords": [
+      "rainy",
+      "paddy",
+      "maize"
+    ]
+  },
+  {
+    "id": 37,
+    "grade": 8,
+    "chapter": "Crop Production and Management",
+    "question": "Give two examples of Rabi crops.",
+    "keywords": [
+      "wheat",
+      "gram",
+      "winter"
+    ]
+  },
+  {
+    "id": 38,
+    "grade": 8,
+    "chapter": "Crop Production and Management",
+    "question": "Why is drip irrigation useful?",
+    "keywords": [
+      "drop",
+      "roots",
+      "conserve water"
+    ]
+  },
+  {
+    "id": 39,
+    "grade": 8,
+    "chapter": "Microorganisms",
+    "question": "Which bacterium turns milk into curd?",
+    "keywords": [
+      "lactobacillus",
+      "milk",
+      "curd"
+    ]
+  },
+  {
+    "id": 40,
+    "grade": 8,
+    "chapter": "Microorganisms",
+    "question": "How is yeast useful in daily life?",
+    "keywords": [
+      "baking",
+      "fermentation"
+    ]
+  },
+  {
+    "id": 41,
+    "grade": 8,
+    "chapter": "Microorganisms",
+    "question": "What do vaccines stimulate the body to produce?",
+    "keywords": [
+      "antibodies",
+      "immunity"
+    ]
+  },
+  {
+    "id": 42,
+    "grade": 8,
+    "chapter": "Force and Pressure",
+    "question": "What can a force do to an object?",
+    "keywords": [
+      "push",
+      "pull",
+      "speed",
+      "direction",
+      "shape"
+    ]
+  },
+  {
+    "id": 43,
+    "grade": 8,
+    "chapter": "Force and Pressure",
+    "question": "Give two examples of non-contact forces.",
+    "keywords": [
+      "gravitational",
+      "magnetic",
+      "electrostatic"
+    ]
+  },
+  {
+    "id": 44,
+    "grade": 8,
+    "chapter": "Force and Pressure",
+    "question": "How is pressure related to area?",
+    "keywords": [
+      "force",
+      "area",
+      "smaller"
+    ]
+  },
+  {
+    "id": 45,
+    "grade": 8,
+    "chapter": "Light",
+    "question": "State the first law of reflection.",
+    "keywords": [
+      "angle of incidence",
+      "angle of reflection"
+    ]
+  },
+  {
+    "id": 46,
+    "grade": 8,
+    "chapter": "Light",
+    "question": "What is the difference between regular and diffused reflection?",
+    "keywords": [
+      "smooth",
+      "rough"
+    ]
+  },
+  {
+    "id": 47,
+    "grade": 8,
+    "chapter": "Light",
+    "question": "What is dispersion of light?",
+    "keywords": [
+      "white light",
+      "seven colours"
+    ]
+  },
+  {
+    "id": 48,
+    "grade": 8,
+    "chapter": "Sound",
+    "question": "Can sound travel through a vacuum?",
+    "keywords": [
+      "medium",
+      "vacuum"
+    ]
+  },
+  {
+    "id": 49,
+    "grade": 8,
+    "chapter": "Sound",
+    "question": "What unit is used to measure frequency of sound?",
+    "keywords": [
+      "hertz",
+      "oscillations"
+    ]
+  },
+  {
+    "id": 50,
+    "grade": 8,
+    "chapter": "Sound",
+    "question": "How do frequency and amplitude affect sound?",
+    "keywords": [
+      "pitch",
+      "louder",
+      "decibels"
+    ]
+  }
+]

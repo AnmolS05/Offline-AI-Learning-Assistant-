@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard — Offline Science Tutor</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; background: #f8fafc; color: #0f172a; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+    .stat { font-size: 1.6rem; font-weight: 700; color: #0f766e; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 8px; text-align: left; }
+    button { background: #0f766e; color: #fff; border: none; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+    button.flag { background: #b91c1c; }
+    a { color: #0f766e; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Teacher Dashboard</h1>
+    <div>
+      <button onclick="setPower('normal')">Normal Mode</button>
+      <button onclick="setPower('battery')">Battery Mode</button>
+      &nbsp;<a href="/">Student View &rarr;</a>
+    </div>
+  </header>
+  <div class="grid">
+    <div class="card"><div>Total Questions</div><div id="total_q" class="stat">0</div></div>
+    <div class="card"><div>Cache Hit Rate</div><div id="hit_rate" class="stat">0%</div></div>
+    <div class="card"><div>Flagged Answers</div><div id="flagged" class="stat">0</div></div>
+    <div class="card"><div>Power Mode</div><div id="power_mode" class="stat">-</div></div>
+  </div>
+  <div class="card">
+    <h3>Chapter Activity</h3>
+    <table><thead><tr><th>Chapter</th><th>Questions</th><th>Flagged</th></tr></thead><tbody id="chapters"></tbody></table>
+  </div>
+  <div class="card">
+    <h3>Recent Student Questions</h3>
+    <table><thead><tr><th>Student</th><th>Question</th><th>Chapter</th><th>Cache</th><th>Latency</th><th>Action</th></tr></thead><tbody id="recent"></tbody></table>
+  </div>
+  <script>
+    async function load() {
+      const [dash, status] = await Promise.all([
+        fetch('/api/dashboard').then(r => r.json()),
+        fetch('/api/status').then(r => r.json()),
+      ]);
+      document.getElementById('total_q').textContent = dash.total_questions;
+      document.getElementById('hit_rate').textContent = dash.cache_hit_rate_pct + '%';
+      document.getElementById('flagged').textContent = dash.flagged_count;
+      document.getElementById('power_mode').textContent = `${status.battery.mode} (${status.battery.omp_num_threads}T)`;
+      document.getElementById('chapters').innerHTML = dash.chapters.map(c =>
+        `<tr><td>${c.chapter}</td><td>${c.questions_asked}</td><td>${c.flagged}</td></tr>`
+      ).join('') || '<tr><td colspan="3">No data yet.</td></tr>';
+      document.getElementById('recent').innerHTML = dash.recent_questions.map(q =>
+        `<tr><td>${q.student_id}</td><td>${q.question}</td><td>${q.chapter}</td><td>${q.cache_hit ? 'Hit' : 'Miss'}</td><td>${q.latency_ms} ms</td><td>${q.flagged ? 'Flagged' : `<button class="flag" onclick="flag(${q.id})">Flag</button>`}</td></tr>`
+      ).join('') || '<tr><td colspan="6">No questions yet.</td></tr>';
+    }
+    async function flag(id) {
+      await fetch('/api/flag', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({log_id: id}) });
+      load();
+    }
+    async function setPower(mode) {
+      await fetch('/api/power', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({mode}) });
+      load();
+    }
+    load();
+    setInterval(load, 5000);
+  </script>
+</body>
+</html>
