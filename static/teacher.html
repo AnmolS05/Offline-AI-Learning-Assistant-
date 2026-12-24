@@ -6,10 +6,11 @@
   <title>Teacher Dashboard — Offline Science Tutor</title>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; background: #f8fafc; color: #0f172a; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 16px; }
-    .stat { font-size: 1.6rem; font-weight: 700; color: #0f766e; }
+    .stat { font-size: 1.5rem; font-weight: 700; color: #0f766e; }
+    .sub { font-size: 0.8rem; color: #64748b; margin-top: 2px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     th, td { border-bottom: 1px solid #e2e8f0; padding: 8px; text-align: left; }
     button { background: #0f766e; color: #fff; border: none; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
@@ -30,7 +31,11 @@
     <div class="card"><div>Total Questions</div><div id="total_q" class="stat">0</div></div>
     <div class="card"><div>Cache Hit Rate</div><div id="hit_rate" class="stat">0%</div></div>
     <div class="card"><div>Flagged Answers</div><div id="flagged" class="stat">0</div></div>
-    <div class="card"><div>Power Mode</div><div id="power_mode" class="stat">-</div></div>
+    <div class="card"><div>Power Mode</div><div id="power_mode" class="stat">-</div><div id="battery_info" class="sub"></div></div>
+  </div>
+  <div class="card">
+    <h3>Per-Student Progress</h3>
+    <table><thead><tr><th>Student</th><th>Questions</th><th>Cache Hits</th><th>Avg Latency</th></tr></thead><tbody id="students"></tbody></table>
   </div>
   <div class="card">
     <h3>Chapter Activity</h3>
@@ -46,10 +51,17 @@
         fetch('/api/dashboard').then(r => r.json()),
         fetch('/api/status').then(r => r.json()),
       ]);
+      const b = status.battery;
       document.getElementById('total_q').textContent = dash.total_questions;
       document.getElementById('hit_rate').textContent = dash.cache_hit_rate_pct + '%';
       document.getElementById('flagged').textContent = dash.flagged_count;
-      document.getElementById('power_mode').textContent = `${status.battery.mode} (${status.battery.omp_num_threads}T)`;
+      document.getElementById('power_mode').textContent = `${b.mode} (${b.omp_num_threads}T)`;
+      document.getElementById('battery_info').textContent = b.battery_percent !== null
+        ? `${b.battery_percent}% (${b.plugged_in ? 'AC' : 'Battery'}, ${b.source})`
+        : `Source: ${b.source}`;
+      document.getElementById('students').innerHTML = dash.students.map(s =>
+        `<tr><td>${s.student_id}</td><td>${s.questions_asked}</td><td>${s.cache_hits}</td><td>${s.avg_latency_ms} ms</td></tr>`
+      ).join('') || '<tr><td colspan="4">No student activity yet.</td></tr>';
       document.getElementById('chapters').innerHTML = dash.chapters.map(c =>
         `<tr><td>${c.chapter}</td><td>${c.questions_asked}</td><td>${c.flagged}</td></tr>`
       ).join('') || '<tr><td colspan="3">No data yet.</td></tr>';

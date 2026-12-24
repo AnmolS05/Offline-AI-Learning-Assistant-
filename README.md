@@ -81,6 +81,22 @@ Host: Windows, Intel i5-11400H (6 cores / 12 threads), 15.73 GB RAM, Python 3.12
   - `30` tablets: uncached avg `253.46 ms` (max `645.11 ms`) | cached avg **`225.96 ms`** (max `555.22 ms`)
   - Simulated 30-student session: **`35/50` hits = `70.0%` cache hit rate** (`15` unique entries)
 
+## Resume Bullet (`ep-4.pdf` §8 — Real Verified Numbers)
+
+> Built an offline English-medium Class 6–8 Science AI tutor for rural classrooms extending Andrej Karpathy's `llama2.c` — custom SentencePiece tokenizer (`1024` vocab, `31.25×` smaller than 32k Llama 2 at `9.10` vs `8.88` tok/question), INT8 `Q8_0` inference with OpenMP thread tuning (`359.77 tok/s` 15M @ 2T, `220.10 tok/s` 42M @ 4T, `2.93×` faster than FP32 baseline; `240 min` est. battery mode vs `140 min` normal), a pure-stdlib SSE classroom server serving 30 simulated tablets (`5.12 ms` 1-tablet cached TTFT vs `229.90 ms` uncached), TF-IDF textbook retrieval (`93.27%` keyword recall vs `8.33%` tiny model alone), and a SQLite answer cache (`70.0%` hit rate) with per-student progress & teacher flagging.
+
+## Summary Comparison Table (`ep-4.pdf` §6)
+
+| Metric | Comparison | Result | Measurement Type |
+|--------|------------|--------|------------------|
+| Tokens/s & Peak RAM (15M) | FP32 `run.exe` vs INT8 `runq.exe` (2T) | `204.51` (`65.44 MB`) vs **`359.77 tok/s`** (`59.30 MB`) | Native C hardware |
+| Tokens/s & Peak RAM (42M) | FP32 `run.exe` vs INT8 `runq.exe` (4T) | `75.01` (`169.17 MB`) vs **`220.10 tok/s`** (`115.01 MB`) | Native C hardware |
+| Battery minutes (42 Wh) | Normal (6T, 192 tok) vs Battery (2T, 96 tok) | `140.0 min` (`313.88 tok/s`) vs **`240.0 min`** (`258.86 tok/s`) | Native `tok/s` + analytical power |
+| Tokens per question | Default Llama 2 (32k) vs Custom Science (1024) | `8.88` vs `9.10` (**31.25× smaller** vocab table) | Real SentencePiece |
+| Accuracy on 50 questions | Tiny model alone vs Model + Retrieval | `8.33%` vs **`93.27%`** recall (`86.0%` top-1 chapter) | Real `runq.exe` + TF-IDF |
+| Time to first token (1 / 10 / 30 tablets) | Uncached vs Cached | `229.90→5.12 ms` / `76.99→37.05 ms` / `253.46→225.96 ms` | Simulated localhost |
+| Classroom cache hit rate | 30-student / 50-question repeat + typo session | **`70.0%`** (`35/50` hits, `15` unique entries) | Real SQLite DB |
+
 ## Known Limitations
 
 - Battery minutes are analytical estimates (`battery_wh / watts * 60`), not physical discharge measurements.

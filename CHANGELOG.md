@@ -1,6 +1,10 @@
 # CHANGELOG.md
 
 ## 2026-12-24 14:15+05:30
+- **Completed Phase 4 & Milestone v1.0 (Teacher Dashboard, End-to-End Tests & Final Docs)**: Added per-student progress table and live OS battery telemetry to `static/teacher.html` (100% offline); added `tests/test_phase4.py` end-to-end suite (11/11 total tests passing across all phases); populated `ep-4.pdf` §6 comparison table and §8 resume bullet in `README.md`; finalized `LEARNING.md` and marked all 4 phases / 11 requirements complete.
+- **Files**: `static/teacher.html`, `tests/test_phase4.py`, `.gsd/phases/4/*`, `.gsd/ROADMAP.md`, `.gsd/REQUIREMENTS.md`, `.gsd/STATE.md`, `README.md`, `LEARNING.md`, `CHANGELOG.md`
+
+## 2026-12-24 14:15+05:30
 - **Completed Phase 3 (Battery Manager, Classroom Server Disconnect & SQLite Cache Validation)**: Added optional `psutil.sensors_battery()` detection to `src/battery_manager.py`; hardened `runq.exe` termination in `src/inference_engine.py`; benchmarked real Normal vs Battery mode (`benchmarks/battery_mode.json`: `313.88` vs `258.86 tok/s`, `140.0` vs `240.0 min` est.); added `tests/test_phase3.py` (9/9 total tests passing); recorded 1/10/30-tablet TTFT and `70.0%` classroom cache hit rate in `benchmarks/phase3_server_cache.json`.
 - **Files**: `src/battery_manager.py`, `src/inference_engine.py`, `benchmarks/bench_battery.py`, `benchmarks/battery_mode.json`, `benchmarks/phase3_server_cache.json`, `tests/test_phase3.py`, `.gsd/phases/3/*`, `.gsd/ROADMAP.md`, `.gsd/REQUIREMENTS.md`, `.gsd/STATE.md`, `README.md`, `CHANGELOG.md`
 

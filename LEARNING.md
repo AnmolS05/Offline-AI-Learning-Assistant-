@@ -41,3 +41,8 @@ On our Intel i5-11400H (6 physical cores / 12 logical threads), `benchmarks/llam
 - **Domain tokenizer scaling**: On 15.5 KB of Class 6–8 Science text, moving from `256` → `512` → `1024` BPE vocab dropped avg tokens/question from `19.22` → `12.54` → **`9.10`** — nearly matching Llama 2's `32,000`-token vocab (`8.88`) with a **31.25× smaller** embedding table!
 - **Real C debugging catch**: Exporting empty strings `""` for `<s>` / `</s>` in `science_tokenizer.bin` caused `runq.c` line 525 (`fread(t->vocab[i], len, 1, file) != 1`) to exit with `failed read` because `fread(ptr, 0, 1, file)` returns `0` on MinGW. Keeping `"<s>"` and `"</s>"` fixed it immediately.
 - **Why RAG-lite is non-negotiable on tiny models**: Our 935K-param model alone scored **`8.33%`** keyword recall on 50 questions, while TF-IDF retrieval + source citation hit **`93.27%`** keyword recall (`86.0%` exact chapter top-1).
+
+## 5. Phase 4 Notes: Teacher Dashboard & Zero-Dependency Web Stack
+
+- **Three SQLite tables (`src/database.py`)**: `answer_cache` (normalized key → answer + citation + hit counter + flag), `student_logs` (per-student audit trail + cache hit + latency), and `quiz_results` (chapter quiz scores).
+- **Offline Teacher Dashboard (`static/teacher.html`)**: Uses zero external scripts, fonts, or CDNs so it loads instantaneously over a local laptop Wi-Fi hotspot with zero internet. Shows per-student progress, chapter activity, cache hit rate, live OS battery telemetry, power mode toggles, and one-click answer flagging (which invalidates the bad cache entry immediately).

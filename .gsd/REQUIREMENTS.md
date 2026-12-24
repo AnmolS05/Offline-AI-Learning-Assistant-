@@ -11,5 +11,5 @@
 | REQ-07 | Battery-aware inference mode (threads + max answer length) | ep-4.pdf §5, §6 | Complete |
 | REQ-08 | Offline classroom server with queue, SSE streaming, disconnect handling | ep-4.pdf §5, §6 | Complete |
 | REQ-09 | SQLite answer cache, question normalization, per-student progress tracking | ep-4.pdf §5, §6 | Complete |
-| REQ-10 | Teacher dashboard with chapter progress, cache metrics, answer flagging | ep-4.pdf §3, §5, §7 | Pending |
-| REQ-11 | Complete `README.md`, `LEARNING.md`, and `CHANGELOG.md` | Prompt & GEMINI.md | Pending |
+| REQ-10 | Teacher dashboard with chapter progress, cache metrics, answer flagging | ep-4.pdf §3, §5, §7 | Complete |
+| REQ-11 | Complete `README.md`, `LEARNING.md`, and `CHANGELOG.md` | Prompt & GEMINI.md | Complete |
