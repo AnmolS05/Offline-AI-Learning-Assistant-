@@ -17,7 +17,7 @@
 ## Phases
 
 ### Phase 1: Reference Repo & Baseline Benchmarks
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Clone `karpathy/llama2.c`, compile `run.c` (FP32) and `runq.c` (INT8) with OpenMP, download 15M/42M models, and record real baseline benchmarks.
 **Requirements**: REQ-01, REQ-02, REQ-06
 

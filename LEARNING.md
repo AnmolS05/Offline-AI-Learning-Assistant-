@@ -28,3 +28,10 @@ With only 15 short paragraphs and `vocab_size=256`, BPE only had 203 merge steps
 
 **Q5: How do you keep a tiny model from giving wrong science?**
 Retrieve the textbook paragraph first, cite the exact grade/chapter/page, evaluate on a fixed 50-question dataset, and let the teacher flag wrong answers in the dashboard (which invalidates the cache entry).
+
+## 3. Real Thread-Tuning Insights (Phase 1 Measurements)
+
+On our Intel i5-11400H (6 physical cores / 12 logical threads), `benchmarks/llama2c_baseline.json` proved three classic OS/performance rules:
+1. **SIMD (`-march=native`) beats naive compilation**: Even at `OMP_NUM_THREADS=1`, `runomp.exe` (`261.86 tok/s` on 15M, `97.62` on 42M) outperformed `run.exe` (`204.51` / `75.01`).
+2. **Hyperthreads hurt small matmuls**: `OMP_NUM_THREADS=12` dropped `15M` INT8 from **`359.77 tok/s` (2T)** down to **`195.08 tok/s` (12T)** and `42M` INT8 from **`220.10 tok/s` (4T)** down to **`157.57 tok/s` (12T)** due to OpenMP barrier overhead and cache contention.
+3. **INT8 Q8_0 saves both RAM and bandwidth**: `stories42M_q80.bin` shrank from `159.28 MB` → `42.27 MB` (`3.77×`), lowered peak RAM from `169.53 MB` → `115.01 MB`, and ran **`2.93×` faster** than `run.exe`.

@@ -46,7 +46,20 @@ python -m src.server
 
 ## Actual Benchmarks (Honest Host Measurements)
 
-Host: Windows, Intel i5-11400H (6 cores / 12 threads), 15.73 GB RAM, Python 3.12.7.
+Host: Windows, Intel i5-11400H (6 cores / 12 threads), 15.73 GB RAM, Python 3.12.7, WinLibs MinGW-W64 GCC 16.2.0.
+
+### Native `llama2.c` Inference (128 steps, `-t 0.0`, `"Once upon a time"`)
+
+| Model | Engine | File Size | Best Threads | Peak `tok/s` | `12T` (HT) | Peak RAM | Speedup vs `run.exe` |
+|-------|--------|-----------|--------------|--------------|------------|----------|----------------------|
+| `stories15M` | `run.exe` (FP32) | 58.00 MB | 1T | 204.51 | — | 65.44 MB | 1.00× |
+| `stories15M` | `runomp.exe` (FP32 + OpenMP + AVX2) | 58.00 MB | 2T | 291.28 | 196.29 | 65.66 MB | 1.42× |
+| `stories15M` | `runq.exe` (INT8 Q8_0 + OpenMP) | 16.31 MB | 2T | **359.77** | 195.08 | 59.30 MB | **1.76×** |
+| `stories42M` | `run.exe` (FP32) | 159.28 MB | 1T | 75.01 | — | 169.17 MB | 1.00× |
+| `stories42M` | `runomp.exe` (FP32 + OpenMP + AVX2) | 159.28 MB | 4T | 131.06 | 116.51 | 169.53 MB | 1.75× |
+| `stories42M` | `runq.exe` (INT8 Q8_0 + OpenMP) | 42.27 MB | 4T | **220.10** | 157.57 | 115.01 MB | **2.93×** |
+
+### Retrieval, Tokenizer, Battery & Classroom Server
 
 - **Retrieval (50 Class 6–8 Science questions)**: `96.0%` top-1 exact chapter match, `97.0%` average keyword recall.
 - **Tokenizer (`sentencepiece-bpe-256` on 15 passages)**: `19.22` avg tokens/question vs `9.80` baseline (small vocab trained on a tiny corpus splits words into smaller pieces; scaling the corpus + vocab size to 4096 reverses this).
@@ -58,8 +71,8 @@ Host: Windows, Intel i5-11400H (6 cores / 12 threads), 15.73 GB RAM, Python 3.12
 
 ## Known Limitations
 
-- The local WinLibs MinGW-W64 toolchain in this environment is missing `ld.exe` and `libmsvcrt.a`, so `run.exe`, `runomp.exe`, and `runq.exe` could not be linked on this host yet (`llama2.c/win.c` and `win.h` are already patched for GCC 15). `stories15M.bin` (43.14 MB) is downloaded in `data/models/`.
 - Battery minutes are analytical estimates (`battery_wh / watts * 60`), not physical discharge measurements.
+- The classroom server falls back to `retrieval-grounded-fallback` if `llama2.c` binaries are absent; when `runq.exe` and `data/models/stories15M.bin` are present, `src/inference_engine.py` invokes the native C engine directly.
 
 ## Attribution & License
 
