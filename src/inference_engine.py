@@ -104,6 +104,11 @@ class InferenceEngine:
                 finally:
                     if proc.poll() is None:
                         proc.terminate()
+                        try:
+                            proc.wait(timeout=2)
+                        except subprocess.TimeoutExpired:
+                            proc.kill()
+                            proc.wait(timeout=2)
 
             return chapter, citation, mode, _c_gen()
 

@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-24 14:15+05:30
+- **Completed Phase 3 (Battery Manager, Classroom Server Disconnect & SQLite Cache Validation)**: Added optional `psutil.sensors_battery()` detection to `src/battery_manager.py`; hardened `runq.exe` termination in `src/inference_engine.py`; benchmarked real Normal vs Battery mode (`benchmarks/battery_mode.json`: `313.88` vs `258.86 tok/s`, `140.0` vs `240.0 min` est.); added `tests/test_phase3.py` (9/9 total tests passing); recorded 1/10/30-tablet TTFT and `70.0%` classroom cache hit rate in `benchmarks/phase3_server_cache.json`.
+- **Files**: `src/battery_manager.py`, `src/inference_engine.py`, `benchmarks/bench_battery.py`, `benchmarks/battery_mode.json`, `benchmarks/phase3_server_cache.json`, `tests/test_phase3.py`, `.gsd/phases/3/*`, `.gsd/ROADMAP.md`, `.gsd/REQUIREMENTS.md`, `.gsd/STATE.md`, `README.md`, `CHANGELOG.md`
+
 ## 2026-12-24 13:45+05:30
 - **Completed Phase 2 (Corpus, Real Tokenizer Comparison, Tiny Science Model & Retrieval Eval)**: Expanded Class 6–8 Science corpus to `15,531` chars; compared real `llama2.c/tokenizer.model` (`32k`: `8.88` tok/q) vs custom Science BPE (`512`: `12.54`, `1024`: `9.10`); trained `935K`-param Llama-2 model (`loss: 6.9465 → 3.4381`, `3.579 MB` FP32 → `1.007 MB` INT8 Q8_0, `466.67 tok/s` in `runq.exe`); fixed 0-length BOS/EOS bug in `science_tokenizer.bin`; scored model-alone (`8.33%`) vs retrieval (`93.27%` recall, `86.0%` top-1 chapter).
 - **Files**: `src/science_corpus.py`, `src/tokenizer_eval.py`, `scripts/train_science_model.py`, `benchmarks/eval_accuracy.py`, `benchmarks/tokenizer_comparison.json`, `benchmarks/science_model_training.json`, `benchmarks/retrieval_vs_model.json`, `data/science_*`, `.gsd/phases/2/*`, `.gsd/ROADMAP.md`, `.gsd/REQUIREMENTS.md`, `.gsd/STATE.md`, `README.md`, `LEARNING.md`, `CHANGELOG.md`

@@ -1,0 +1,29 @@
+{
+  "note": "Simulated localhost tablets (not physical Wi-Fi hotspot hardware).",
+  "concurrency_ttft": {
+    "1_tablets": {
+      "uncached_avg_ttft_ms": 229.9,
+      "uncached_max_ttft_ms": 229.9,
+      "cached_avg_ttft_ms": 5.12,
+      "cached_max_ttft_ms": 5.12
+    },
+    "10_tablets": {
+      "uncached_avg_ttft_ms": 76.99,
+      "uncached_max_ttft_ms": 145.83,
+      "cached_avg_ttft_ms": 37.05,
+      "cached_max_ttft_ms": 45.57
+    },
+    "30_tablets": {
+      "uncached_avg_ttft_ms": 253.46,
+      "uncached_max_ttft_ms": 645.11,
+      "cached_avg_ttft_ms": 225.96,
+      "cached_max_ttft_ms": 555.22
+    }
+  },
+  "simulated_30_student_session": {
+    "total_questions": 50,
+    "cache_hits": 35,
+    "cache_hit_rate_pct": 70.0,
+    "unique_cache_entries": 15
+  }
+}

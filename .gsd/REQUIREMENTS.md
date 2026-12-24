@@ -8,8 +8,8 @@
 | REQ-04 | Custom English Science SentencePiece tokenizer vs Llama 2 tokenizer | ep-4.pdf §2, §5, §6 | Complete |
 | REQ-05 | Small syllabus-specific model + textbook retrieval with source citations | ep-4.pdf §5, §6 | Complete |
 | REQ-06 | CPU inference optimization (`mmap`, OpenMP, thread tuning, profiling) | ep-4.pdf §5, §6 | Complete |
-| REQ-07 | Battery-aware inference mode (threads + max answer length) | ep-4.pdf §5, §6 | Pending |
-| REQ-08 | Offline classroom server with queue, SSE streaming, disconnect handling | ep-4.pdf §5, §6 | Pending |
-| REQ-09 | SQLite answer cache, question normalization, per-student progress tracking | ep-4.pdf §5, §6 | Pending |
+| REQ-07 | Battery-aware inference mode (threads + max answer length) | ep-4.pdf §5, §6 | Complete |
+| REQ-08 | Offline classroom server with queue, SSE streaming, disconnect handling | ep-4.pdf §5, §6 | Complete |
+| REQ-09 | SQLite answer cache, question normalization, per-student progress tracking | ep-4.pdf §5, §6 | Complete |
 | REQ-10 | Teacher dashboard with chapter progress, cache metrics, answer flagging | ep-4.pdf §3, §5, §7 | Pending |
 | REQ-11 | Complete `README.md`, `LEARNING.md`, and `CHANGELOG.md` | Prompt & GEMINI.md | Pending |

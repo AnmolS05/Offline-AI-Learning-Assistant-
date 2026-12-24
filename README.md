@@ -72,11 +72,14 @@ Host: Windows, Intel i5-11400H (6 cores / 12 threads), 15.73 GB RAM, Python 3.12
 - **Accuracy on 50 Class 6–8 Science Questions (`benchmarks/retrieval_vs_model.json`)**:
   - Model alone (`runq.exe` + `science_tiny_q80.bin`): **`8.33%`** avg keyword recall
   - Model + textbook retrieval (TF-IDF + citation): **`86.0%`** exact chapter top-1 match, **`93.27%`** avg keyword recall
-- **Battery Manager (42 Wh analytical estimate)**: Normal mode (`6T`, `192` tokens, `18 W`) = `140.0 min` vs Battery mode (`2T`, `96` tokens, `10.5 W`) = `240.0 min`.
-- **Concurrency TTFT (simulated localhost tablets, `retrieval-grounded-fallback`)**:
-  - `1` tablet: uncached `212.84 ms` | cached `17.90 ms`
-  - `10` tablets: uncached avg `74.08 ms` (max `504.06 ms`) | cached avg `128.27 ms` (max `521.04 ms`)
-  - `30` tablets: uncached avg `186.61 ms` (max `550.58 ms`) | cached avg `179.23 ms` (max `530.95 ms`)
+- **Battery Manager (`benchmarks/battery_mode.json`, `runq.exe` on `stories15M_q80.bin`, 42 Wh analytical estimate)**:
+  - Normal mode (`6T`, `192` tokens, `18.0 W` est.): **`313.88 tok/s`**, `140.0 min` (`3.11` 45-min classes)
+  - Battery mode (`2T`, `96` tokens, `10.5 W` est.): **`258.86 tok/s`**, **`240.0 min`** (`5.33` 45-min classes)
+- **Concurrency TTFT & Cache Hit Rate (`benchmarks/phase3_server_cache.json`, simulated localhost tablets)**:
+  - `1` tablet: uncached `229.90 ms` | cached **`5.12 ms`** (**44.9× faster**)
+  - `10` tablets: uncached avg `76.99 ms` (max `145.83 ms`) | cached avg **`37.05 ms`** (max `45.57 ms`)
+  - `30` tablets: uncached avg `253.46 ms` (max `645.11 ms`) | cached avg **`225.96 ms`** (max `555.22 ms`)
+  - Simulated 30-student session: **`35/50` hits = `70.0%` cache hit rate** (`15` unique entries)
 
 ## Known Limitations
 

@@ -1,0 +1,31 @@
+{
+  "note": "Real runq.exe throughput with analytical battery minutes (42 Wh pack).",
+  "sensor": {
+    "source": "os-sensor",
+    "plugged_in": true,
+    "percent": 80.0,
+    "recommended_mode": "normal"
+  },
+  "normal": {
+    "mode": "normal",
+    "omp_num_threads": 6,
+    "max_tokens": 192,
+    "estimated_watts": 18.0,
+    "estimated_battery_minutes": 140.0,
+    "estimated_45min_classes": 3.11,
+    "exit_code": 0,
+    "elapsed_s": 0.567,
+    "tok_per_s": 313.88
+  },
+  "battery": {
+    "mode": "battery",
+    "omp_num_threads": 2,
+    "max_tokens": 96,
+    "estimated_watts": 10.5,
+    "estimated_battery_minutes": 240.0,
+    "estimated_45min_classes": 5.33,
+    "exit_code": 0,
+    "elapsed_s": 0.417,
+    "tok_per_s": 258.86
+  }
+}

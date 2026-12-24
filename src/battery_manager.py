@@ -1,8 +1,8 @@
 """Battery-aware inference manager for low-cost rural school laptops.
 
-Selects thread count (OMP_NUM_THREADS), max generated tokens, and power mode
-based on AC/battery status. Includes a transparent analytical estimator for
-battery minutes per 45-minute class period.
+Selects thread count (`OMP_NUM_THREADS`), max generated tokens, and power mode
+based on AC/battery status. Optionally reads live OS battery state via `psutil`
+when available, with graceful fallback to manual mode control.
 """
 
 from __future__ import annotations
@@ -33,6 +33,35 @@ class BatteryManager:
         self.total_cores = total_cores or max((os.cpu_count() or 4) // 2, 2)
         self.battery_wh = battery_wh
         self.current_mode = "normal"
+
+    def detect_power_state(self) -> Dict[str, object]:
+        """Query OS battery state via psutil when available, falling back cleanly."""
+        try:
+            import psutil  # type: ignore
+
+            batt = psutil.sensors_battery()
+            if batt is None:
+                return {
+                    "source": "manual",
+                    "plugged_in": None,
+                    "percent": None,
+                    "recommended_mode": self.current_mode,
+                }
+            plugged = bool(batt.power_plugged)
+            pct = round(float(batt.percent), 1)
+            return {
+                "source": "os-sensor",
+                "plugged_in": plugged,
+                "percent": pct,
+                "recommended_mode": "normal" if plugged else "battery",
+            }
+        except Exception:
+            return {
+                "source": "manual",
+                "plugged_in": None,
+                "percent": None,
+                "recommended_mode": self.current_mode,
+            }
 
     def set_mode(self, mode: str) -> PowerProfile:
         """Switch between 'normal' (AC/full speed) and 'battery' (eco) modes."""
@@ -67,6 +96,7 @@ class BatteryManager:
     def status(self) -> Dict[str, object]:
         """Return a JSON-serializable summary of the current power configuration."""
         profile = self.get_profile()
+        sensor = self.detect_power_state()
         return {
             "mode": profile.mode,
             "omp_num_threads": profile.omp_num_threads,
@@ -75,4 +105,8 @@ class BatteryManager:
             "estimated_battery_minutes_normal": self.estimate_battery_minutes("normal"),
             "estimated_battery_minutes_battery": self.estimate_battery_minutes("battery"),
             "battery_wh": self.battery_wh,
+            "source": sensor["source"],
+            "plugged_in": sensor["plugged_in"],
+            "battery_percent": sensor["percent"],
+            "recommended_mode": sensor["recommended_mode"],
         }
