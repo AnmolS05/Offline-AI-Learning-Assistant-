@@ -1,91 +1,102 @@
-"""Compare a domain-specific English Science tokenizer vs a baseline word/subword tokenizer.
+"""Compare the real default Llama 2 tokenizer against a custom English Science SentencePiece tokenizer.
 
-Trains a compact SentencePiece model if `sentencepiece` is installed, otherwise
-uses a deterministic BPE-style domain vocabulary fallback and labels the result
-transparently.
+Loads `llama2.c/tokenizer.model` directly via `sentencepiece` (32k default
+vocabulary) and trains custom BPE SentencePiece models on `data/science_corpus.txt`,
+reporting real measured average tokens per question and per sentence.
 """
 
 from __future__ import annotations
 
 import json
-import re
-from collections import Counter
+import sys
 from pathlib import Path
 from typing import Dict, List
 
-from src.science_corpus import CORPUS, EVAL_QUESTIONS
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from src.science_corpus import CORPUS, EVAL_QUESTIONS, save_datasets
 
 
-def _baseline_llama_like_tokens(text: str) -> List[str]:
-    """Approximate general-purpose tokenizer splitting rare science terms into pieces."""
-    tokens: List[str] = []
-    for word in re.findall(r"[A-Za-z]+|[^\sA-Za-z]", text):
-        if len(word) > 6 and word.isalpha():
-            tokens.extend([word[i:i + 4] for i in range(0, len(word), 4)])
-        else:
-            tokens.append(word)
-    return tokens
+def _split_sentences(texts: List[str]) -> List[str]:
+    """Split textbook paragraphs into individual sentences for compression evaluation."""
+    sentences: List[str] = []
+    for t in texts:
+        for part in t.replace("!", ".").replace("?", ".").split("."):
+            s = part.strip()
+            if len(s) > 10:
+                sentences.append(s)
+    return sentences
 
 
-def _train_domain_vocab(texts: List[str], vocab_size: int = 512) -> set[str]:
-    """Build a compact domain vocabulary covering frequent science words."""
-    counts: Counter[str] = Counter()
-    for text in texts:
-        counts.update(re.findall(r"[A-Za-z]+", text.lower()))
-    return {word for word, _ in counts.most_common(vocab_size)}
+def evaluate_tokenizers(vocab_sizes: List[int] | None = None) -> Dict[str, object]:
+    """Compare real Llama 2 32k tokenizer vs custom Science BPE tokenizers."""
+    import sentencepiece as spm  # type: ignore
 
+    save_datasets(ROOT)
+    data_dir = ROOT / "data"
+    txt_path = data_dir / "science_corpus.txt"
+    llama_model_path = ROOT / "llama2.c" / "tokenizer.model"
 
-def _domain_tokens(text: str, vocab: set[str]) -> List[str]:
-    """Tokenize text keeping known domain terms intact as single tokens."""
-    tokens: List[str] = []
-    for word in re.findall(r"[A-Za-z]+|[^\sA-Za-z]", text):
-        if word.lower() in vocab or not word.isalpha():
-            tokens.append(word.lower())
-        else:
-            tokens.extend([word[i:i + 4].lower() for i in range(0, len(word), 4)])
-    return tokens
-
-
-def evaluate_tokenizers() -> Dict[str, object]:
-    """Compare baseline vs domain-specific tokenization on the 50 science questions."""
-    corpus_texts = [str(p["text"]) for p in CORPUS]
     questions = [str(q["question"]) for q in EVAL_QUESTIONS]
+    sentences = _split_sentences([str(p["text"]) for p in CORPUS])
 
-    mode = "domain-vocab-bpe-simulation"
-    try:
-        import sentencepiece as spm  # type: ignore
+    sp_llama = spm.SentencePieceProcessor(model_file=str(llama_model_path))
+    llama_q_avg = round(sum(len(sp_llama.encode(q, out_type=str)) for q in questions) / len(questions), 2)
+    llama_s_avg = round(sum(len(sp_llama.encode(s, out_type=str)) for s in sentences) / len(sentences), 2)
 
-        data_dir = Path(__file__).resolve().parent.parent / "data"
-        data_dir.mkdir(parents=True, exist_ok=True)
-        txt_path = data_dir / "science_corpus.txt"
-        txt_path.write_text("\n".join(corpus_texts), encoding="utf-8")
-        prefix = str(data_dir / "science_spm")
+    sizes = vocab_sizes or [512, 1024]
+    comparisons: List[Dict[str, object]] = []
+    best_model_path = data_dir / "science_spm.model"
+
+    for size in sizes:
+        prefix = str(data_dir / f"science_spm_{size}")
         spm.SentencePieceTrainer.train(
             input=str(txt_path),
             model_prefix=prefix,
-            vocab_size=256,
+            vocab_size=size,
             model_type="bpe",
             character_coverage=1.0,
+            input_sentence_size=0,
+            shuffle_input_sentence=False,
         )
-        sp = spm.SentencePieceProcessor(model_file=f"{prefix}.model")
-        domain_counts = [len(sp.encode(q, out_type=str)) for q in questions]
-        mode = "sentencepiece-bpe-256"
-    except Exception:
-        vocab = _train_domain_vocab(corpus_texts, vocab_size=512)
-        domain_counts = [len(_domain_tokens(q, vocab)) for q in questions]
+        sp_custom = spm.SentencePieceProcessor(model_file=f"{prefix}.model")
+        q_avg = round(sum(len(sp_custom.encode(q, out_type=str)) for q in questions) / len(questions), 2)
+        s_avg = round(sum(len(sp_custom.encode(s, out_type=str)) for s in sentences) / len(sentences), 2)
+        q_red = round(((llama_q_avg - q_avg) / max(llama_q_avg, 1e-9)) * 100.0, 2)
+        s_red = round(((llama_s_avg - s_avg) / max(llama_s_avg, 1e-9)) * 100.0, 2)
+        comparisons.append(
+            {
+                "vocab_size": size,
+                "avg_tokens_per_question": q_avg,
+                "question_reduction_vs_llama2_pct": q_red,
+                "avg_tokens_per_sentence": s_avg,
+                "sentence_reduction_vs_llama2_pct": s_red,
+            }
+        )
+        if size == sizes[-1]:
+            best_model_path.write_bytes(Path(f"{prefix}.model").read_bytes())
+            (data_dir / "science_spm.vocab").write_bytes(Path(f"{prefix}.vocab").read_bytes())
 
-    baseline_counts = [len(_baseline_llama_like_tokens(q)) for q in questions]
-    avg_base = round(sum(baseline_counts) / len(baseline_counts), 2)
-    avg_dom = round(sum(domain_counts) / len(domain_counts), 2)
-    reduction_pct = round(((avg_base - avg_dom) / max(avg_base, 1e-9)) * 100.0, 2)
-
-    return {
-        "mode": mode,
+    best = comparisons[-1]
+    report = {
+        "baseline_mode": "llama2-default-32k",
+        "baseline_model_path": "llama2.c/tokenizer.model",
+        "baseline_vocab_size": sp_llama.get_piece_size(),
+        "baseline_avg_tokens_per_question": llama_q_avg,
+        "baseline_avg_tokens_per_sentence": llama_s_avg,
         "num_questions": len(questions),
-        "baseline_avg_tokens_per_question": avg_base,
-        "domain_avg_tokens_per_question": avg_dom,
-        "token_reduction_pct": reduction_pct,
+        "num_sentences": len(sentences),
+        "custom_models": comparisons,
+        "selected_vocab_size": best["vocab_size"],
+        "selected_avg_tokens_per_question": best["avg_tokens_per_question"],
+        "selected_question_reduction_pct": best["question_reduction_vs_llama2_pct"],
     }
+
+    out_path = ROOT / "benchmarks" / "tokenizer_comparison.json"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    return report
 
 
 if __name__ == "__main__":

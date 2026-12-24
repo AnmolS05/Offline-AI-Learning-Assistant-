@@ -1,8 +1,8 @@
 """Openly authored Class 6-8 English Science textbook corpus and 50-question eval set.
 
 Provides structured paragraphs with Class, Chapter, Page, and Topic metadata
-for grounded textbook retrieval, plus a fixed 50-question evaluation dataset
-for measuring answer quality and tokenizer compression.
+for grounded textbook retrieval, SentencePiece BPE training, and tiny-LM
+training, plus a fixed 50-question evaluation dataset.
 """
 
 from __future__ import annotations
@@ -21,8 +21,18 @@ CORPUS: List[Dict[str, object]] = [
         "text": (
             "Food contains essential chemical substances called nutrients. The major nutrients "
             "are carbohydrates, proteins, fats, vitamins, and minerals. Carbohydrates and fats "
-            "provide energy to the body. Proteins are needed for growth and repair of body tissues. "
-            "Vitamins protect the body against diseases and keep eyes, bones, teeth, and gums healthy."
+            "provide energy to the body. Foods rich in carbohydrates include rice, wheat, potatoes, "
+            "and maize, while fats are found in oils, butter, ghee, and nuts. Fats actually give "
+            "more energy than carbohydrates for the same mass, but excess fat can harm health. "
+            "Proteins are needed for growth and repair of body tissues and are called body-building "
+            "foods. Pulses, beans, milk, eggs, fish, and meat are good sources of protein. "
+            "Vitamins protect the body against diseases and keep eyes, bones, teeth, and gums healthy. "
+            "Vitamin A supports healthy vision, vitamin C helps fight infections, and vitamin D "
+            "helps the body absorb calcium for strong bones and teeth. Minerals such as iron, calcium, "
+            "iodine, and phosphorus are needed in small quantities for proper growth and good health. "
+            "Dietary fibres, also called roughage, and water do not provide nutrients directly, but "
+            "roughage helps remove undigested food and water helps absorb nutrients and regulate "
+            "body temperature. A balanced diet contains all nutrients in the right proportions."
         ),
     },
     {
@@ -33,9 +43,18 @@ CORPUS: List[Dict[str, object]] = [
         "topic": "Properties of Materials",
         "text": (
             "Materials can be grouped based on appearance, hardness, solubility, floating or sinking, "
-            "and transparency. Metals usually have lustre and are hard. Substances that dissolve "
-            "completely in water like salt and sugar are called soluble, while sand and oil are "
-            "insoluble. Transparent materials like glass allow light to pass through clearly."
+            "and transparency. Grouping similar objects together makes it easier to study their "
+            "properties and select the right material for a given purpose. Metals such as copper, "
+            "iron, aluminium, and gold usually have lustre and are hard, whereas materials like wood "
+            "and chalk lack shine. Hardness tells us whether a material can be compressed or scratched "
+            "easily; cotton and sponge are soft, while stone and iron are hard. Substances that "
+            "dissolve completely in water like salt, sugar, and vinegar are called soluble, while "
+            "sand, chalk powder, sawdust, and oil are insoluble in water. Objects lighter than water "
+            "such as dry leaves and wooden blocks float, while heavy coins and stones sink. "
+            "Transparent materials like clear glass and air allow light to pass through clearly so "
+            "objects behind them are visible. Translucent materials such as oiled paper and frosted "
+            "glass allow only part of the light through, and opaque materials such as wood and metal "
+            "block light completely."
         ),
     },
     {
@@ -46,9 +65,17 @@ CORPUS: List[Dict[str, object]] = [
         "topic": "Separation Methods",
         "text": (
             "Mixtures are separated using handpicking, threshing, winnowing, sieving, sedimentation, "
-            "decantation, filtration, and evaporation. Winnowing separates heavier grain seeds from "
-            "lighter husk using wind. Filtration removes insoluble solids from a liquid using a filter. "
-            "Evaporation converts water into vapour to recover dissolved salts."
+            "decantation, filtration, and evaporation. Handpicking removes slightly larger impurities "
+            "such as small stones from rice or pulses. Threshing separates grain seeds from harvested "
+            "stalks by beating or using machines. Winnowing separates heavier grain seeds from lighter "
+            "husk using wind or blowing air. Sieving separates components of different sizes using "
+            "fine holes, such as removing bran from flour or pebbles from sand. When a heavier "
+            "insoluble solid settles at the bottom of a liquid, the process is called sedimentation, "
+            "and carefully pouring off the clear upper liquid is decantation. Filtration removes "
+            "insoluble solids from a liquid using a filter paper or fine cloth with tiny pores. "
+            "Evaporation converts water into vapour on heating or sunlight exposure to recover "
+            "dissolved salts from seawater. Condensation turns water vapour back into liquid water "
+            "on cooling. A saturated solution cannot dissolve any more solute at that temperature."
         ),
     },
     {
@@ -58,10 +85,18 @@ CORPUS: List[Dict[str, object]] = [
         "page": 15,
         "topic": "Photosynthesis and Parts of a Plant",
         "text": (
-            "Plants have roots, stems, leaves, flowers, and fruits. Roots absorb water and minerals "
-            "from the soil and anchor the plant. Leaves prepare food by photosynthesis using sunlight, "
-            "carbon dioxide, water, and the green pigment chlorophyll, releasing oxygen. Plants lose "
-            "excess water vapour through tiny leaf pores called stomata in a process called transpiration."
+            "Plants have roots, stems, leaves, flowers, and fruits. Based on height and stem type, "
+            "plants are classified as herbs, shrubs, and trees. Roots absorb water and minerals from "
+            "the soil and anchor the plant firmly in the ground. Tap roots have one main root with "
+            "smaller side roots, while fibrous roots form a bunch of similar thin roots. The stem "
+            "supports branches and leaves and conducts water upward from the roots and food to other "
+            "parts of the plant. Leaves prepare food by photosynthesis using sunlight, carbon dioxide, "
+            "water, and the green pigment chlorophyll, releasing oxygen into the air. The network of "
+            "lines on a leaf is called venation, which may be reticulate or parallel. Plants lose "
+            "excess water vapour through tiny leaf pores called stomata in a process called "
+            "transpiration, which helps cool the leaf and pull water upward. Flowers are the "
+            "reproductive parts of a plant and contain sepals, petals, stamens, and a pistil with an "
+            "ovary containing ovules that later develop into seeds."
         ),
     },
     {
@@ -71,10 +106,18 @@ CORPUS: List[Dict[str, object]] = [
         "page": 22,
         "topic": "Electric Circuits",
         "text": (
-            "An electric cell has a positive terminal and a negative terminal and produces electricity "
-            "from stored chemicals. A closed electric circuit allows current to flow from the positive "
-            "terminal to the negative terminal through a bulb. Conductors like copper allow current to "
-            "pass through them, whereas insulators like rubber and plastic do not."
+            "An electric cell has a positive terminal marked with a plus sign and a negative terminal "
+            "marked with a minus sign, and it produces electricity from stored chemicals. When the "
+            "chemicals inside the cell are used up, the cell stops supplying current and must be "
+            "replaced. An electric bulb contains a thin glowing wire called a filament supported by "
+            "thick wires connected to two terminals; if the filament breaks, the bulb is fused. "
+            "A closed electric circuit provides a complete path allowing current to flow from the "
+            "positive terminal to the negative terminal through the bulb. A switch is a simple device "
+            "that either breaks the circuit to stop current or completes the circuit to turn the bulb "
+            "on. Conductors like copper, aluminium, iron, and silver allow electric current to pass "
+            "through them easily and are used to make wires. Insulators like rubber, plastic, wood, "
+            "and glass do not allow current to pass through and are used to cover wires and handles "
+            "so people are protected from electric shocks."
         ),
     },
     {
@@ -85,9 +128,16 @@ CORPUS: List[Dict[str, object]] = [
         "topic": "Autotrophs and Heterotrophs",
         "text": (
             "Organisms that make food themselves from simple substances are called autotrophs, such as "
-            "green plants. Animals and humans depend on plants for food and are called heterotrophs. "
-            "During photosynthesis, solar energy is captured by chlorophyll and stored as chemical energy "
-            "in carbohydrates. Carbon dioxide enters leaves through stomata surrounded by guard cells."
+            "green plants and certain algae. Animals and humans depend on plants directly or indirectly "
+            "for food and are called heterotrophs. During photosynthesis, solar energy is captured by "
+            "the green pigment chlorophyll and stored as chemical energy in carbohydrates such as starch. "
+            "Water and minerals are absorbed by roots and transported through vessels to the leaves. "
+            "Carbon dioxide enters leaves through tiny pores called stomata surrounded by guard cells "
+            "that control opening and closing. Oxygen is released as a by-product during photosynthesis. "
+            "Some plants lack chlorophyll and depend on other modes of nutrition: parasitic plants like "
+            "Cuscuta take ready-made food from host plants, insectivorous plants like the pitcher plant "
+            "trap insects for nitrogen, and saprotrophs like fungi absorb nutrients from dead and "
+            "decaying matter. In symbiosis, two organisms live together and share shelter and nutrients."
         ),
     },
     {
@@ -97,10 +147,18 @@ CORPUS: List[Dict[str, object]] = [
         "page": 10,
         "topic": "Heat Transfer",
         "text": (
-            "Temperature measures how hot or cold an object is using a thermometer. Heat always flows "
-            "from a hotter object to a colder object. Conduction transfers heat in solids without moving "
-            "particles. Convection transfers heat in liquids and gases by fluid movement. Radiation "
-            "transfers heat without any medium, such as sunlight reaching Earth."
+            "Temperature is a reliable measure of how hot or cold an object is, and it is measured "
+            "using a thermometer. A clinical thermometer measures human body temperature between "
+            "35 degrees Celsius and 42 degrees Celsius, whereas a laboratory thermometer covers a wider "
+            "range from minus 10 degrees Celsius to 110 degrees Celsius. Heat always flows from a hotter "
+            "object to a colder object until both reach the same temperature. There are three modes of "
+            "heat transfer: conduction, convection, and radiation. Conduction transfers heat in solids "
+            "from the hotter end to the colder end without moving the particles themselves; metals are "
+            "good conductors of heat, while wood and plastic are poor conductors or insulators. "
+            "Convection transfers heat in liquids and gases by the actual movement of warm rising and "
+            "cool sinking fluid, creating sea breezes during the day and land breezes at night. "
+            "Radiation transfers heat without any material medium, such as sunlight reaching Earth "
+            "through space. Dark colours absorb more radiation while light colours reflect more heat."
         ),
     },
     {
@@ -110,10 +168,17 @@ CORPUS: List[Dict[str, object]] = [
         "page": 17,
         "topic": "Indicators and Neutralisation",
         "text": (
-            "Acids taste sour and turn blue litmus paper red. Bases taste bitter, feel soapy, and turn "
-            "red litmus paper blue. Indicators such as litmus, turmeric, and China rose petals test "
-            "whether a substance is acidic or basic. When an acid reacts with a base, they neutralise "
-            "each other to form salt, water, and heat."
+            "Acids taste sour and turn blue litmus paper red. Common natural acids include citric acid "
+            "in lemons and oranges, lactic acid in curd, acetic acid in vinegar, and tartaric acid in "
+            "tamarind. Bases taste bitter, feel soapy to touch, and turn red litmus paper blue. "
+            "Examples of bases are baking soda, soap solution, lime water, and milk of magnesia. "
+            "Indicators such as litmus extracted from lichens, turmeric, and China rose petals test "
+            "whether a substance is acidic or basic by changing colour. China rose indicator turns "
+            "acidic solutions dark pink and basic solutions green, while turmeric turns reddish-brown "
+            "in basic soap solutions. When an acid reacts with a base in the right proportion, they "
+            "neutralise each other to form salt, water, and heat. Neutralisation plays an important role "
+            "in everyday life: antacids neutralise excess stomach acid during indigestion, baking soda "
+            "soothes acidic ant bites, and farmers treat overly acidic soil with quick lime or slaked lime."
         ),
     },
     {
@@ -123,10 +188,18 @@ CORPUS: List[Dict[str, object]] = [
         "page": 24,
         "topic": "Aerobic and Anaerobic Respiration",
         "text": (
-            "Cells break down glucose to release energy in a process called cellular respiration. "
-            "Aerobic respiration uses oxygen to break glucose into carbon dioxide, water, and energy. "
-            "Anaerobic respiration occurs without oxygen, producing alcohol in yeast and lactic acid "
-            "in human muscles during heavy exercise. Breathing involves inhalation and exhalation."
+            "Every cell in an organism needs energy to perform functions like nutrition, transport, "
+            "excretion, and reproduction. Cells break down glucose to release energy in a process called "
+            "cellular respiration. Aerobic respiration uses oxygen to completely break down glucose into "
+            "carbon dioxide, water, and a large amount of energy. Anaerobic respiration occurs without "
+            "oxygen; in yeast it converts glucose into alcohol, carbon dioxide, and energy, which makes "
+            "yeast useful for brewing and baking. During heavy exercise when muscles temporarily lack "
+            "oxygen, human muscle cells perform anaerobic respiration and produce lactic acid, which "
+            "causes muscle cramps. Breathing is a physical process involving inhalation of oxygen-rich "
+            "air and exhalation of carbon-dioxide-rich air. When we inhale, the ribs move upward and "
+            "outward and the diaphragm moves down, increasing chest cavity volume. Different animals "
+            "breathe with different organs: fish use gills, earthworms use moist skin, and insects use "
+            "a network of air tubes called tracheae."
         ),
     },
     {
@@ -136,10 +209,17 @@ CORPUS: List[Dict[str, object]] = [
         "page": 31,
         "topic": "Speed and Pendulum",
         "text": (
-            "Speed is the total distance covered divided by the total time taken. Uniform motion occurs "
-            "when an object moves in a straight line at constant speed. A simple pendulum exhibits "
-            "periodic oscillatory motion, and the time taken to complete one oscillation is its time "
-            "period. The SI unit of speed is metres per second."
+            "Motion is the change in position of an object with time. Speed is the total distance "
+            "covered divided by the total time taken. The SI unit of speed is metres per second, while "
+            "larger speeds for vehicles are often expressed in kilometres per hour. A speedometer "
+            "measures the speed of a moving vehicle, and an odometer records the total distance travelled. "
+            "Uniform motion occurs when an object moves in a straight line at a constant speed, so its "
+            "distance-time graph is a straight line. Non-uniform motion occurs when the speed keeps "
+            "changing. A simple pendulum consists of a small metallic bob suspended by a thread and "
+            "exhibits periodic oscillatory motion. One complete to-and-fro motion of the bob is called "
+            "one oscillation, and the time taken to complete one oscillation is its time period. "
+            "The time period of a pendulum depends on its length and stays nearly constant for a fixed "
+            "length, which is why pendulum clocks were historically used to keep accurate time."
         ),
     },
     {
@@ -150,9 +230,17 @@ CORPUS: List[Dict[str, object]] = [
         "topic": "Agricultural Practices",
         "text": (
             "Basic agricultural practices include soil preparation, sowing, adding manure and fertilisers, "
-            "irrigation, protecting from weeds, harvesting, and storage. Kharif crops like paddy and maize "
-            "are sown in the rainy season, while Rabi crops like wheat and gram are grown in winter. "
-            "Drip irrigation delivers water drop by drop to roots to conserve water."
+            "irrigation, protecting from weeds, harvesting, and safe storage. Kharif crops like paddy, "
+            "maize, soyabean, groundnut, and cotton are sown in the rainy season between June and "
+            "September. Rabi crops like wheat, gram, pea, mustard, and linseed are grown in the winter "
+            "season between October and March. Ploughing and tilling loosen the soil so roots breathe "
+            "easily and earthworms can enrich it with humus. Manure is an organic substance obtained from "
+            "decomposed plant and animal waste that improves soil texture and water retention, whereas "
+            "chemical fertilisers supply specific nutrients like nitrogen, phosphorus, and potassium. "
+            "Traditional irrigation methods use pulleys, chains, and levers, while modern methods save "
+            "water: sprinkler systems suit uneven land and drip irrigation delivers water drop by drop "
+            "directly to plant roots to conserve water. Weeds are unwanted plants removed by weeding or "
+            "weedicides before harvest. Grains are dried in the sun and stored in silos or granaries."
         ),
     },
     {
@@ -162,10 +250,18 @@ CORPUS: List[Dict[str, object]] = [
         "page": 11,
         "topic": "Useful and Harmful Microbes",
         "text": (
-            "Microorganisms include bacteria, fungi, protozoa, algae, and viruses. Lactobacillus converts "
-            "milk into curd, and yeast helps in baking and fermentation. Antibiotics kill or stop the "
-            "growth of disease-causing bacteria. Vaccines stimulate the body to produce antibodies for "
-            "long-term immunity against infectious diseases."
+            "Microorganisms are tiny living organisms invisible to the naked eye and include bacteria, "
+            "fungi, protozoa, algae, and viruses. Viruses reproduce only inside the cells of a host "
+            "organism. Many microorganisms are beneficial: Lactobacillus bacteria convert warm milk into "
+            "curd, and yeast helps in baking bread and fermentation of sugar into alcohol. Rhizobium "
+            "bacteria living in root nodules of leguminous plants fix atmospheric nitrogen and increase "
+            "soil fertility. Antibiotics such as penicillin and streptomycin are medicines that kill or "
+            "stop the growth of disease-causing bacteria, though they do not work against viral colds "
+            "or flu. Vaccines introduce weakened or dead microbes to stimulate the body to produce "
+            "antibodies for long-term immunity against infectious diseases like polio, smallpox, and "
+            "tuberculosis. Harmful microbes called pathogens cause diseases spread by air, water, food, "
+            "or carriers like houseflies and female Anopheles mosquitoes carrying malaria. Food is "
+            "preserved using salt, sugar, oil, pasteurisation, refrigeration, and airtight packaging."
         ),
     },
     {
@@ -175,10 +271,18 @@ CORPUS: List[Dict[str, object]] = [
         "page": 19,
         "topic": "Force and Atmospheric Pressure",
         "text": (
-            "A force is a push or pull that can change the speed, direction, or shape of an object. "
-            "Contact forces include muscular force and friction; non-contact forces include gravitational, "
-            "magnetic, and electrostatic forces. Pressure is force acting per unit area. Smaller area "
-            "produces greater pressure for the same force."
+            "A force is a push or pull resulting from an interaction between two objects. A force can "
+            "change the state of motion, speed, direction, or shape of an object. Forces acting in the "
+            "same direction add together, while opposite forces reduce each other; the net force is "
+            "their difference. Contact forces act only when objects physically touch and include muscular "
+            "force and friction, which always opposes motion. Non-contact forces act from a distance "
+            "without physical touch and include gravitational force, magnetic force, and electrostatic "
+            "force. Pressure is defined as force acting per unit area, so pressure equals force divided "
+            "by area. For the same applied force, a smaller contact area produces greater pressure; "
+            "this explains why sharp knives cut easily and why wide school bag straps feel comfortable. "
+            "Liquids and gases also exert pressure on the walls of their containers, and liquid pressure "
+            "increases with depth. The envelope of air around Earth exerts atmospheric pressure, which "
+            "helps liquid rise in a straw and keeps suction cups stuck firmly to smooth walls."
         ),
     },
     {
@@ -188,10 +292,18 @@ CORPUS: List[Dict[str, object]] = [
         "page": 27,
         "topic": "Reflection of Light",
         "text": (
-            "The laws of reflection state that the angle of incidence equals the angle of reflection, "
-            "and the incident ray, normal, and reflected ray all lie in the same plane. Smooth surfaces "
-            "produce regular reflection, while rough surfaces produce diffused reflection. Splitting of "
-            "white light into seven colours is called dispersion."
+            "Light travels in straight lines and enables us to see objects when it reflects off their "
+            "surfaces into our eyes. The laws of reflection state that the angle of incidence equals the "
+            "angle of reflection, and the incident ray, the normal at the point of incidence, and the "
+            "reflected ray all lie in the same plane. In a plane mirror, the image formed is upright, "
+            "of the same size as the object, at the same distance behind the mirror, and shows lateral "
+            "inversion where left appears right. Smooth, polished surfaces like mirrors produce regular "
+            "reflection with parallel reflected rays, while rough surfaces like paper produce diffused "
+            "or irregular reflection. Multiple mirrors placed at an angle create many images, a "
+            "principle used in kaleidoscopes and periscopes. Splitting of white light into its seven "
+            "constituent colours—violet, indigo, blue, green, yellow, orange, and red—is called "
+            "dispersion, and a natural rainbow is formed by dispersion of sunlight through raindrops. "
+            "The human eye focuses light through a lens onto the light-sensitive retina."
         ),
     },
     {
@@ -201,10 +313,17 @@ CORPUS: List[Dict[str, object]] = [
         "page": 35,
         "topic": "Vibrations and Pitch",
         "text": (
-            "Sound is produced by vibrating objects and needs a medium such as solid, liquid, or gas to "
-            "travel; it cannot travel through a vacuum. Frequency is the number of oscillations per second, "
-            "measured in hertz. Higher frequency produces a higher pitch, while larger amplitude produces "
-            "a louder sound measured in decibels."
+            "Sound is produced by vibrating objects such as stretched strings, drum membranes, and the "
+            "vocal cords inside the human larynx. Sound needs a material medium such as a solid, liquid, "
+            "or gas to travel from one place to another; it cannot travel through a vacuum. Sound travels "
+            "fastest through solids, slower through liquids, and slowest through gases. Frequency is the "
+            "number of oscillations completed per second and is measured in hertz. A higher frequency "
+            "produces a higher pitch or shriller sound, such as a whistle or bird chirp, whereas a lower "
+            "frequency produces a deeper sound like a drum. Amplitude measures the maximum displacement "
+            "of a vibration from its rest position; a larger amplitude produces a louder sound measured "
+            "in decibels. Human ears can normally hear audible sounds between 20 hertz and 20,000 hertz. "
+            "Unwanted, excessively loud sounds cause noise pollution, which can disturb sleep, raise "
+            "blood pressure, and damage hearing over time. Planting trees helps absorb unwanted noise."
         ),
     },
 ]
@@ -264,7 +383,7 @@ EVAL_QUESTIONS: List[Dict[str, object]] = [
 
 
 def save_datasets(base_dir: Path | None = None) -> None:
-    """Persist the textbook corpus and 50-question eval set to JSON files."""
+    """Persist the textbook corpus (JSON + plain text) and 50-question eval set."""
     data_dir = (base_dir or Path(__file__).resolve().parent.parent) / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
     (data_dir / "science_corpus.json").write_text(
@@ -273,8 +392,15 @@ def save_datasets(base_dir: Path | None = None) -> None:
     (data_dir / "eval_50_questions.json").write_text(
         json.dumps(EVAL_QUESTIONS, indent=2), encoding="utf-8"
     )
+    lines: List[str] = []
+    for p in CORPUS:
+        lines.append(str(p["text"]))
+    for q in EVAL_QUESTIONS:
+        lines.append(f"Question: {q['question']}")
+    (data_dir / "science_corpus.txt").write_text("\n".join(lines), encoding="utf-8")
 
 
 if __name__ == "__main__":
     save_datasets()
-    print(f"Saved {len(CORPUS)} textbook passages and {len(EVAL_QUESTIONS)} eval questions.")
+    total_chars = sum(len(str(p["text"])) for p in CORPUS)
+    print(f"Saved {len(CORPUS)} passages ({total_chars} chars) and {len(EVAL_QUESTIONS)} eval questions.")

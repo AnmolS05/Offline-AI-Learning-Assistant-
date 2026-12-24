@@ -59,10 +59,19 @@ Host: Windows, Intel i5-11400H (6 cores / 12 threads), 15.73 GB RAM, Python 3.12
 | `stories42M` | `runomp.exe` (FP32 + OpenMP + AVX2) | 159.28 MB | 4T | 131.06 | 116.51 | 169.53 MB | 1.75× |
 | `stories42M` | `runq.exe` (INT8 Q8_0 + OpenMP) | 42.27 MB | 4T | **220.10** | 157.57 | 115.01 MB | **2.93×** |
 
-### Retrieval, Tokenizer, Battery & Classroom Server
+### Retrieval, Tokenizer, Tiny Science Model & Classroom Server
 
-- **Retrieval (50 Class 6–8 Science questions)**: `96.0%` top-1 exact chapter match, `97.0%` average keyword recall.
-- **Tokenizer (`sentencepiece-bpe-256` on 15 passages)**: `19.22` avg tokens/question vs `9.80` baseline (small vocab trained on a tiny corpus splits words into smaller pieces; scaling the corpus + vocab size to 4096 reverses this).
+- **Tokenizer (`llama2.c/tokenizer.model` 32k vs custom Science BPE)**:
+  - Default Llama 2 (`32,000` vocab): `8.88` avg tokens/question | `27.88` avg tokens/sentence
+  - Custom Science BPE (`512` vocab): `12.54` avg tokens/question | `45.59` avg tokens/sentence
+  - Custom Science BPE (`1024` vocab): **`9.10`** avg tokens/question (**31.25× smaller** vocab table, only `2.48%` behind 32k) | `34.03` avg tokens/sentence
+- **Tiny Science Model (`scripts/train_science_model.py`, 935,040 params)**:
+  - Loss: `6.9465 → 3.4381` in `10.28 s` (120 steps, 5,169 tokens)
+  - Checkpoints: `3.579 MB` (FP32) → `1.007 MB` (INT8 `Q8_0`, **3.55× smaller**, max error `0.000933`)
+  - Native `runq.exe` throughput: **`466.67 tok/s`**
+- **Accuracy on 50 Class 6–8 Science Questions (`benchmarks/retrieval_vs_model.json`)**:
+  - Model alone (`runq.exe` + `science_tiny_q80.bin`): **`8.33%`** avg keyword recall
+  - Model + textbook retrieval (TF-IDF + citation): **`86.0%`** exact chapter top-1 match, **`93.27%`** avg keyword recall
 - **Battery Manager (42 Wh analytical estimate)**: Normal mode (`6T`, `192` tokens, `18 W`) = `140.0 min` vs Battery mode (`2T`, `96` tokens, `10.5 W`) = `240.0 min`.
 - **Concurrency TTFT (simulated localhost tablets, `retrieval-grounded-fallback`)**:
   - `1` tablet: uncached `212.84 ms` | cached `17.90 ms`

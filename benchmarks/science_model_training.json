@@ -1,0 +1,17 @@
+{
+  "vocab_size": 1024,
+  "dim": 128,
+  "n_layers": 4,
+  "n_heads": 4,
+  "max_seq_len": 96,
+  "n_params": 935040,
+  "training_tokens": 5169,
+  "steps": 120,
+  "initial_loss": 6.9465,
+  "final_loss": 3.4381,
+  "train_elapsed_s": 10.28,
+  "fp32_size_mb": 3.579,
+  "q80_size_mb": 1.007,
+  "compression_ratio": 3.55,
+  "tokenizer_bin": "data\\science_tokenizer.bin"
+}

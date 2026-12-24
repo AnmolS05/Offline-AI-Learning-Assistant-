@@ -22,7 +22,7 @@
 **Requirements**: REQ-01, REQ-02, REQ-06
 
 ### Phase 2: Science Dataset, Custom Tokenizer & Retrieval
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Create the 50-question Class 6–8 English Science eval set and openly authored science corpus, train a custom SentencePiece tokenizer and compare against the default Llama 2 tokenizer, and implement textbook retrieval with source citations.
 **Requirements**: REQ-03, REQ-04, REQ-05
 

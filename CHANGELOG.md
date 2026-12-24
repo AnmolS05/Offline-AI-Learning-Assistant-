@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-24 13:45+05:30
+- **Completed Phase 2 (Corpus, Real Tokenizer Comparison, Tiny Science Model & Retrieval Eval)**: Expanded Class 6–8 Science corpus to `15,531` chars; compared real `llama2.c/tokenizer.model` (`32k`: `8.88` tok/q) vs custom Science BPE (`512`: `12.54`, `1024`: `9.10`); trained `935K`-param Llama-2 model (`loss: 6.9465 → 3.4381`, `3.579 MB` FP32 → `1.007 MB` INT8 Q8_0, `466.67 tok/s` in `runq.exe`); fixed 0-length BOS/EOS bug in `science_tokenizer.bin`; scored model-alone (`8.33%`) vs retrieval (`93.27%` recall, `86.0%` top-1 chapter).
+- **Files**: `src/science_corpus.py`, `src/tokenizer_eval.py`, `scripts/train_science_model.py`, `benchmarks/eval_accuracy.py`, `benchmarks/tokenizer_comparison.json`, `benchmarks/science_model_training.json`, `benchmarks/retrieval_vs_model.json`, `data/science_*`, `.gsd/phases/2/*`, `.gsd/ROADMAP.md`, `.gsd/REQUIREMENTS.md`, `.gsd/STATE.md`, `README.md`, `LEARNING.md`, `CHANGELOG.md`
+
 ## 2026-12-24 12:51+05:30
 - **Completed Phase 1 (Native `llama2.c` + Real FP32/INT8 Benchmarks)**: Installed WinLibs MinGW-W64 GCC 16.2.0 via `winget`, verified OpenMP (`max_threads=12`), compiled `llama2.c/run.exe`, `runomp.exe`, and `runq.exe`, re-downloaded exact `stories15M.bin` (`60,816,028` bytes) and `stories42M.bin` (`167,020,572` bytes), wrote `scripts/quantize_bin_to_q80.py` to export `stories15M_q80.bin` (`16.31 MB`, `3.56x`) and `stories42M_q80.bin` (`42.27 MB`, `3.77x`), and recorded 22 real benchmark runs in `benchmarks/llama2c_baseline.json` (`15M` INT8 2T: `359.77 tok/s`; `42M` INT8 4T: `220.10 tok/s`).
 - **Files**: `scripts/quantize_bin_to_q80.py`, `benchmarks/toolchain_check.c`, `benchmarks/bench_llama2c.py`, `benchmarks/llama2c_baseline.json`, `.gsd/phases/1/*`, `.gsd/ROADMAP.md`, `.gsd/REQUIREMENTS.md`, `.gsd/STATE.md`, `README.md`, `LEARNING.md`, `CHANGELOG.md`

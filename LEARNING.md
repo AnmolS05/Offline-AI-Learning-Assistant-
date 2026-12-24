@@ -35,3 +35,9 @@ On our Intel i5-11400H (6 physical cores / 12 logical threads), `benchmarks/llam
 1. **SIMD (`-march=native`) beats naive compilation**: Even at `OMP_NUM_THREADS=1`, `runomp.exe` (`261.86 tok/s` on 15M, `97.62` on 42M) outperformed `run.exe` (`204.51` / `75.01`).
 2. **Hyperthreads hurt small matmuls**: `OMP_NUM_THREADS=12` dropped `15M` INT8 from **`359.77 tok/s` (2T)** down to **`195.08 tok/s` (12T)** and `42M` INT8 from **`220.10 tok/s` (4T)** down to **`157.57 tok/s` (12T)** due to OpenMP barrier overhead and cache contention.
 3. **INT8 Q8_0 saves both RAM and bandwidth**: `stories42M_q80.bin` shrank from `159.28 MB` → `42.27 MB` (`3.77×`), lowered peak RAM from `169.53 MB` → `115.01 MB`, and ran **`2.93×` faster** than `run.exe`.
+
+## 4. Phase 2 Insights: Tokenizer Scaling, `fread` Gotcha & Why Retrieval Wins
+
+- **Domain tokenizer scaling**: On 15.5 KB of Class 6–8 Science text, moving from `256` → `512` → `1024` BPE vocab dropped avg tokens/question from `19.22` → `12.54` → **`9.10`** — nearly matching Llama 2's `32,000`-token vocab (`8.88`) with a **31.25× smaller** embedding table!
+- **Real C debugging catch**: Exporting empty strings `""` for `<s>` / `</s>` in `science_tokenizer.bin` caused `runq.c` line 525 (`fread(t->vocab[i], len, 1, file) != 1`) to exit with `failed read` because `fread(ptr, 0, 1, file)` returns `0` on MinGW. Keeping `"<s>"` and `"</s>"` fixed it immediately.
+- **Why RAG-lite is non-negotiable on tiny models**: Our 935K-param model alone scored **`8.33%`** keyword recall on 50 questions, while TF-IDF retrieval + source citation hit **`93.27%`** keyword recall (`86.0%` exact chapter top-1).

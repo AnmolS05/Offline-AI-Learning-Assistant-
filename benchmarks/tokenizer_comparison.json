@@ -1,0 +1,28 @@
+{
+  "baseline_mode": "llama2-default-32k",
+  "baseline_model_path": "llama2.c/tokenizer.model",
+  "baseline_vocab_size": 32000,
+  "baseline_avg_tokens_per_question": 8.88,
+  "baseline_avg_tokens_per_sentence": 27.88,
+  "num_questions": 50,
+  "num_sentences": 128,
+  "custom_models": [
+    {
+      "vocab_size": 512,
+      "avg_tokens_per_question": 12.54,
+      "question_reduction_vs_llama2_pct": -41.22,
+      "avg_tokens_per_sentence": 45.59,
+      "sentence_reduction_vs_llama2_pct": -63.52
+    },
+    {
+      "vocab_size": 1024,
+      "avg_tokens_per_question": 9.1,
+      "question_reduction_vs_llama2_pct": -2.48,
+      "avg_tokens_per_sentence": 34.03,
+      "sentence_reduction_vs_llama2_pct": -22.06
+    }
+  ],
+  "selected_vocab_size": 1024,
+  "selected_avg_tokens_per_question": 9.1,
+  "selected_question_reduction_pct": -2.48
+}

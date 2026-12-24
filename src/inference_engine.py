@@ -32,18 +32,26 @@ class InferenceEngine:
         self.llama_dir = Path(llama_dir)
         self.checkpoint_path = Path(checkpoint_path)
 
-    def _find_binary(self) -> Path | None:
-        """Return the preferred compiled llama2.c binary if available."""
-        for name in ("runq.exe", "runomp.exe", "run.exe", "runq", "run"):
-            candidate = self.llama_dir / name
-            if candidate.exists():
-                return candidate
-        return None
+    def _select_backend(self) -> Tuple[Path | None, Path | None, Path | None]:
+        """Select matching (binary, checkpoint, tokenizer) tuple."""
+        tok_bin = self.llama_dir / "tokenizer.bin"
+        candidates = [
+            (self.llama_dir / "runq.exe", Path("data/models/stories15M_q80.bin")),
+            (self.llama_dir / "runomp.exe", Path("data/models/stories15M.bin")),
+            (self.llama_dir / "run.exe", Path("data/models/stories15M.bin")),
+            (self.llama_dir / "runq", Path("data/models/stories15M_q80.bin")),
+            (self.llama_dir / "run", Path("data/models/stories15M.bin")),
+        ]
+        for binary, ckpt in candidates:
+            target_ckpt = ckpt if ckpt.exists() else self.checkpoint_path
+            if binary.exists() and target_ckpt.exists() and tok_bin.exists():
+                return binary, target_ckpt, tok_bin
+        return None, None, None
 
     def engine_mode(self) -> str:
         """Describe which execution backend is currently active."""
-        binary = self._find_binary()
-        if binary is not None and self.checkpoint_path.exists():
+        binary, ckpt, _ = self._select_backend()
+        if binary is not None and ckpt is not None:
             return f"llama2.c:{binary.name}"
         return "retrieval-grounded-fallback"
 
@@ -54,10 +62,10 @@ class InferenceEngine:
         chapter = str(passage["chapter"])
         citation = self.retriever.format_citation(passage)
         profile = self.battery_manager.get_profile()
-        binary = self._find_binary()
+        binary, ckpt, tok_bin = self._select_backend()
         mode = self.engine_mode()
 
-        if binary is not None and self.checkpoint_path.exists():
+        if binary is not None and ckpt is not None and tok_bin is not None:
             prompt = (
                 f"Context ({citation}): {passage['text']}\n"
                 f"Question: {question}\nAnswer:"
@@ -69,7 +77,9 @@ class InferenceEngine:
                 proc = subprocess.Popen(
                     [
                         str(binary),
-                        str(self.checkpoint_path),
+                        str(ckpt),
+                        "-z",
+                        str(tok_bin),
                         "-n",
                         str(profile.max_tokens),
                         "-t",
@@ -84,8 +94,13 @@ class InferenceEngine:
                 )
                 try:
                     assert proc.stdout is not None
-                    for chunk in iter(lambda: proc.stdout.read(16), ""):
-                        yield chunk
+                    with proc.stdout:
+                        emitted = False
+                        for chunk in iter(lambda: proc.stdout.read(16), ""):
+                            emitted = True
+                            yield chunk
+                        if not emitted:
+                            yield f"{passage['text']} (Source: {citation})"
                 finally:
                     if proc.poll() is None:
                         proc.terminate()

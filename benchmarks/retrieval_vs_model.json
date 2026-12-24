@@ -1,0 +1,84 @@
+{
+  "num_questions": 50,
+  "model_alone": {
+    "engine": "llama2.c/runq.exe + science_tiny_q80.bin",
+    "avg_keyword_recall_pct": 8.33
+  },
+  "model_plus_retrieval": {
+    "engine": "TF-IDF top-1 textbook passage + source citation",
+    "exact_chapter_top1_pct": 86.0,
+    "avg_keyword_recall_pct": 93.27
+  },
+  "sample_results": [
+    {
+      "id": 1,
+      "chapter": "Components of Food",
+      "model_alone_recall": 0.0,
+      "retrieval_recall": 100.0,
+      "retrieval_chapter_match": true
+    },
+    {
+      "id": 2,
+      "chapter": "Components of Food",
+      "model_alone_recall": 33.3,
+      "retrieval_recall": 100.0,
+      "retrieval_chapter_match": true
+    },
+    {
+      "id": 3,
+      "chapter": "Components of Food",
+      "model_alone_recall": 0.0,
+      "retrieval_recall": 100.0,
+      "retrieval_chapter_match": true
+    },
+    {
+      "id": 4,
+      "chapter": "Components of Food",
+      "model_alone_recall": 0.0,
+      "retrieval_recall": 100.0,
+      "retrieval_chapter_match": true
+    },
+    {
+      "id": 5,
+      "chapter": "Sorting Materials into Groups",
+      "model_alone_recall": 0.0,
+      "retrieval_recall": 100.0,
+      "retrieval_chapter_match": true
+    },
+    {
+      "id": 6,
+      "chapter": "Sorting Materials into Groups",
+      "model_alone_recall": 0.0,
+      "retrieval_recall": 100.0,
+      "retrieval_chapter_match": true
+    },
+    {
+      "id": 7,
+      "chapter": "Sorting Materials into Groups",
+      "model_alone_recall": 0.0,
+      "retrieval_recall": 100.0,
+      "retrieval_chapter_match": true
+    },
+    {
+      "id": 8,
+      "chapter": "Sorting Materials into Groups",
+      "model_alone_recall": 50.0,
+      "retrieval_recall": 100.0,
+      "retrieval_chapter_match": true
+    },
+    {
+      "id": 9,
+      "chapter": "Separation of Substances",
+      "model_alone_recall": 0.0,
+      "retrieval_recall": 100.0,
+      "retrieval_chapter_match": true
+    },
+    {
+      "id": 10,
+      "chapter": "Separation of Substances",
+      "model_alone_recall": 0.0,
+      "retrieval_recall": 100.0,
+      "retrieval_chapter_match": true
+    }
+  ]
+}
