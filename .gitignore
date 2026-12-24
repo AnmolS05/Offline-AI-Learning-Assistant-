@@ -1,5 +1,32 @@
+# Local / reference files
+my_reference/
 deleted/
+project_dump.xml
+
+# Model weights & runtime databases
 data/models/*.bin
+data/models/*.pt
+*.db
+
+# Compiled binaries
+*.exe
+
+# Python bytecode
 __pycache__/
 *.pyc
-*.db
+
+# Third-party upstream clone (clone separately; see README.md)
+llama2.c/
+
+# Local AI agent workspace tooling
+.agent/
+.agents/
+.gemini/
+adapters/
+GSD-STYLE.md
+PROJECT_RULES.md
+model_capabilities.yaml
+VERSION
+scripts/search_repo.*
+scripts/setup_search.*
+scripts/validate-*.*

@@ -1,5 +1,13 @@
 # CHANGELOG.md
 
+## 2026-12-24 15:02+05:30
+- **Completed Parts 2–20 & Assembled Master `TEXTBOOK.md`**: Authored all remaining 19 parts covering CS fundamentals, programming from zero, mathematics, AI/Transformers, corpus creation, SentencePiece tokenization, tiny model training, native `llama2.c` inference, CPU quantization & OpenMP tuning, TF-IDF retrieval, backend server & SSE, classroom concurrency, SQLite caching, battery-aware computing, frontend UI, system integration, testing/benchmarking, empty-folder rebuild roadmap, and interview mastery. Assembled all 20 parts into root `TEXTBOOK.md` (`42,564` bytes) with Table of Contents. No existing application code was modified.
+- **Files**: `TEXTBOOK.md`, `textbook/parts/part_02_*.md` through `part_20_*.md`, `textbook/PROGRESS.md`, `CHANGELOG.md`
+
+## 2026-12-24 14:58+05:30
+- **Started Zero-to-Engineer Textbook (Stages A–C + Part 1)**: Audited the repository, git history, Python/JS/HTML source files, and benchmark JSONs; created textbook planning, coverage mapping, and progress tracking files; authored Part 1 (*The Big Picture*) with custom offline SVG system architecture diagram, Beginner/Intermediate/Advanced exercises, and separate solutions. No existing application code was modified.
+- **Files**: `textbook/TEXTBOOK_PLAN.md`, `textbook/COVERAGE_MATRIX.md`, `textbook/PROGRESS.md`, `textbook/assets/diagrams/part01_system_architecture.svg`, `textbook/parts/part_01_big_picture.md`, `textbook/exercises/part_01_exercises.md`, `textbook/solutions/part_01_solutions.md`, `CHANGELOG.md`
+
 ## 2026-12-24 14:15+05:30
 - **Completed Phase 4 & Milestone v1.0 (Teacher Dashboard, End-to-End Tests & Final Docs)**: Added per-student progress table and live OS battery telemetry to `static/teacher.html` (100% offline); added `tests/test_phase4.py` end-to-end suite (11/11 total tests passing across all phases); populated `ep-4.pdf` §6 comparison table and §8 resume bullet in `README.md`; finalized `LEARNING.md` and marked all 4 phases / 11 requirements complete.
 - **Files**: `static/teacher.html`, `tests/test_phase4.py`, `.gsd/phases/4/*`, `.gsd/ROADMAP.md`, `.gsd/REQUIREMENTS.md`, `.gsd/STATE.md`, `README.md`, `LEARNING.md`, `CHANGELOG.md`
