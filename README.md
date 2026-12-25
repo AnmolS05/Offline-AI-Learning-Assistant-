@@ -1,6 +1,6 @@
 # Offline AI Tutor for Rural Schools (Class 6–8 English Science)
 
-An offline, CPU-only classroom AI tutor built from `ep-4.pdf` (*Projects That Get You Hired · #04*), adapted from Kannada to **English-medium Class 6–8 Science**.
+An offline, CPU-only classroom AI tutor.
 
 ## Architecture
 
